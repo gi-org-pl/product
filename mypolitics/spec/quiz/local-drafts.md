@@ -1,0 +1,104 @@
+# Local drafts
+
+> Technical specification of the draft store, its browser adapter, file export and import, the importer of public quizzes, and the mapping of a draft to the app's survey types.
+
+Docs: [Local drafts](../../docs/modules/quiz/editor/local-drafts.md).
+
+## Kind
+Front-end
+
+## Scope
+How the editor keeps, moves and runs drafts before it talks to the API. Five parts:
+
+- one store interface
+- a browser adapter behind it
+- file export and import
+- an importer from the public API
+- the mapping that lets the existing questionnaire and result code run a draft
+
+Not covered: the shape of a draft ([JSON schema](./json-schema.md)), the screens ([editor shell](./editor-shell.md)), and the API adapter, which is written at integration against the back-end requirements of the JSON schema spec.
+
+## Data
+| Store | Holds | Rules |
+|---|---|---|
+| Drafts | One record per draft: the document, `updatedAt` | Keyed by draft id |
+| Assets | One blob per asset id | Deleted with the draft that holds it |
+| Draft summary | `id`, title in the default language, `status`, `updatedAt`, counts of questions and orientations | Derived for the list |
+
+## Interface
+| Direction | Name | Shape | Notes |
+|---|---|---|---|
+| Out | `list()` | Draft summaries, newest first | |
+| Out | `load(id)` | A migrated draft | Not found is its own result |
+| Out | `create(draft)` | The saved revision | |
+| Out | `save(draft, expectedRevision)` | The new revision, or a conflict with the stored revision | |
+| Out | `remove(id)` | - | Removes its assets |
+| Out | `requestReview(id)`, `withdraw(id)` | The new revision | Locally a status change only |
+| Out | `putAsset(file)`, `getAssetUrl(ref)` | An asset reference; a URL to draw | Local: blob and object URL |
+| Out | `exportFile(id)`, `importFile(text)` | A `.json` file; a new draft | Assets embedded as data URIs |
+| Out | `importFromApi(surveyId)` | A new draft | Development builds only |
+| Out | `toAppSurvey(draft, language)` | The app's survey, orientations, axes and result modules | For "Wypróbuj" and the module previews |
+
+The screens use only this interface. A memory adapter implements it for tests and stories; every adapter passes one shared contract test suite.
+
+## Behaviour
+
+### Saving
+| Case | Behaviour |
+|---|---|
+| Save with the current revision | Stored, revision +1 |
+| Save with an older revision (another tab saved first) | Conflict; nothing is written; the screen offers to reload |
+| Another tab saves the open draft | This tab is told at once and shows the conflict on its next save |
+| Storage refuses the write (quota, private mode) | The save fails with that reason; the draft stays in memory and the shell shows "błąd zapisu" with retry and export |
+| The draft is `in_review` | Saves other than `withdraw` are refused |
+
+### Files
+| Case | Behaviour |
+|---|---|
+| Export | One `.json` file named after the title, with `schemaVersion` and every asset embedded |
+| Import of a valid file | Migrated, validated, stored as a new draft with a new id and `source: file` |
+| Import with "replace" of an open draft | Same id kept, revision continues |
+| A file from a newer app | Imported read-only, with the message from the JSON schema spec |
+| Not JSON, or not a draft | Refused with the reason; nothing stored |
+| Export -> import in a clean browser | An equal document, apart from `id` and `source` |
+
+### Importing a public quiz
+| Case | Behaviour |
+|---|---|
+| A quiz is read | Once per supported language, merged into one draft keeping the API's ids, `source: api` |
+| An orientation name, image or description packed as JSON (old quizzes) | Unpacked with the universal orientation reading into keys: `name`, `name.m`, `name.f`, `slogan`, `website`, `hidden`, `official`, `image.m`, `image.f`, `fullDescription` |
+| An axis name packed with a category and a lead flag | Category resolved by name to `categoryId`; the flag to `groupLead` |
+| API orientation type | `PARTY` -> `organisation` (a candidate stays `organisation` on import; the author may change it), `IDEOLOGY` -> `idea`, `IDENTITY` -> `identity`, `COMPASS` -> `pole`, anything else -> `other` |
+| Answer type `AGREE_OR_DISAGREE` | Each answer's step read from its text as the answer model does; an unknown text becomes a custom answer |
+| Answer type `ONE_OF_MANY` | Every answer custom |
+| Answer weight and orientations | One effect per orientation, each with the answer's weight rounded into 1-4 (a weight outside is clamped and listed) |
+| Category weight | Nearest of 1/4, 2/3, 1, 2; an exact other value is listed |
+| Result modules | From the API's result sections when it sends them, otherwise from the app's own lists of the two live quizzes |
+| The API is unreachable | Import fails with the reason; nothing stored |
+
+### To the app
+| Case | Behaviour |
+|---|---|
+| A draft is mapped for one language | The app's survey types exactly as the API reading produces them for an imported live quiz |
+| A copy is missing in that language | The default language's text |
+| A custom answer | A custom answer of the answer model |
+| Effects with different weights within one answer | Mapped per orientation (the scoring reads weight per answer today; the mapping uses the first effect's weight and validation flags the difference) |
+
+## Rules and constraints
+- The editor is reachable only when the editor flag is on (development site); production keeps it hidden.
+- The shell always tells the user that drafts live in this browser.
+- Import from the API exists only in development builds.
+
+## Failure modes
+| Failure | Behaviour |
+|---|---|
+| IndexedDB unavailable | The editor opens with a memory store, says that nothing will be kept, and offers export |
+| An asset blob is missing | The image field shows its empty state; the draft still opens |
+
+## Non-functional
+- Saving a 500-question draft takes under 100 ms on a mid-range phone; saves are debounced (1 s after the last change, and on leaving).
+- The importer and the mapping are tested on both live quizzes: imported, mapped and scored with a fixed set of answers, the result equals a known production result.
+
+## Dependencies
+- Relies on: [JSON schema](./json-schema.md), [universal orientation](./universal-orientation.md), [answer model](./answer-model.md), [session and data](./session-and-data.md).
+- Relied on by: [editor shell](./editor-shell.md) and every editor screen.
