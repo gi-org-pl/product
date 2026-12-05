@@ -22,13 +22,13 @@ What each mode can show:
 
 ## Opportunity
 - **Comparison is the social half of the product** - a result is worth reading once, and worth arguing about repeatedly.
-- **Identifiers keep it private** - no friend graph, no accounts to find, no directory of people's politics. The exchange happens in a chat we never see.
+- **Identifiers carry no person** - no friend graph, no accounts to find, no directory of people's politics. The exchange happens in a chat we never see.
 - **Orientation mode has no second person** - it works for a taker with nobody to compare against, which is most takers.
 - **It reuses every module** - comparison is an overlay on what is already drawn, not a second result screen.
 - **It answers the question people actually ask** - "am I more X than you" is the reason results get shared at all.
 
 ## Risk
-- **An identifier is a bearer token** - whoever holds it can see that result, and people will paste it into public places.
+- **A result is public by decision** - result pages are indexable and readable by crawlers (decision of 2026-12-05, since a result holds no personal data), so a pasted identifier is no leak in itself. The risk moves to what is pasted next to it: a name or a profile link ties the views to a person from outside the platform.
 - **Pairing is unequal** - the person who pastes sees the comparison first, and the other may never see it at all.
 - **Comparing with an orientation invites a scoreboard reading** - "95% progressive" becomes a label, not a comparison.
 - **Two modes on one tab is a decision before a payoff** - the taker has to pick a mode before seeing anything interesting.
