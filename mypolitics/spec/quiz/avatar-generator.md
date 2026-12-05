@@ -66,7 +66,7 @@ An orientation the API sends has two fields for its mark: `imageUrl` and `avatar
 
 When both are present, the `avatar` is drawn and `imageUrl` is not. **Decided, owner 2026-12-05 18:18 UTC:** "e) avatar jest ważniejszy niż imageurl - tak".
 
-### `avatar` (owner direction 2026-12-05 18:10: numeric ids; details awaiting confirmation)
+### `avatar` (decided 2026-12-05: numeric ids, hex emoji, no colour key)
 **Owner, 2026-12-05 17:58 UTC:** "avatar powinien mieć za to ustandaryzowany wzór zapisu jego konfiguracji w postaci stringa do 256 znaków - tak jak analizowaliśmy, są tu trzy opcje: emoji, osoba lub symbol - trzeba pokryć te wszystkie przypadki tutaj i zapewnić elastyczność naszego wzorca by łatwo można było w przyszłości dodawać nowe wzorce, elementy, zmieniać je itd."
 
 **Owner, 18:18 UTC:** "f) szesnastkowo / g) w zasadzie to nie jest miejsce na to, orientacja ma już przecież pole color - tam trzeba pokryć wykrywanie hexa lub naszej palety / e) avatar jest ważniejszy niż imageurl - tak".
@@ -148,6 +148,22 @@ The disc of every avatar - and of an image or of nothing - is the orientation's 
 | Anything else, or an unknown palette id | The grey of a bar without a colour, as today |
 
 The editor writes palette ids (so a quiz follows the palette if a colour is ever refined); colours that come with an import stay as they are.
+
+#### Emoji font
+**Decision, owner, 2026-12-05 20:13 UTC:** option b, Noto Color Emoji. The font is bundled with the app and loaded lazily, per unicode range, so a page that shows no emoji downloads none of it. Every platform then draws the same emoji, whatever its system font.
+
+*Implementation note:* the `.woff2` files of `@fontsource/noto-color-emoji` 5.3.2 render blank in Chromium, so the app registers the `.woff` files through `FontFace` instead. Revisit when the package is updated.
+
+#### Old quizzes
+**Decision, owner, 2026-12-05 20:14 UTC:** "w starych tam gdzie to ma sens aktualizujemy, tam gdzie nie to korzystamy z dotychczasowych (np. brzydkie ikonki zastępujemy, a logo partii/kandydatów zostawiamy jak dotychczas)".
+
+| Mark in an old quiz | Treatment |
+|---|---|
+| Logo of a party or a candidate, a real photo, a drawing of a real person | Stays as it is: `imageUrl` |
+| A generic icon (an ideology icon, a flag, a stock picture) | Replaced by an avatar, best symbol by name, where that makes sense |
+| Anything else | Decided per quiz |
+
+Per-quiz decisions (owner, 20:24 UTC): (1) the myPolitics identity quiz keeps its current ideology icons; (2) myPolitics and Prezydencki 2025 keep their drawings of people; (3) 600+ pytań: the flags become symbols; (4) Filozoficzny: the jpg images become symbols. Details: [mypolitics-app#542](https://github.com/gi-org-pl/mypolitics-app/issues/542).
 
 **Traps.** The string is not self-describing: reading one, in the app, the database or a log, needs the registry of its version - accepted by the owner. Ids must never be renumbered or reused, also when a value is removed from the editor (it stays in the registry as retired, read as its replacement or as the default). The registry order is the contract, not the order of the editor's lists.
 
