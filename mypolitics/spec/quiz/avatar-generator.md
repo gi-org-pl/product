@@ -159,7 +159,7 @@ The editor writes palette ids (so a quiz follows the palette if a colour is ever
 
 | Mark in an old quiz | Treatment |
 |---|---|
-| Logo of a party or a candidate, a real photo, a drawing of a real person | Stays as it is: `imageUrl` |
+| Logo of a party or a candidate, a real photo | Stays as it is: `imageUrl` |
 | A generic icon (an ideology icon, a flag, a stock picture) | Replaced by an avatar, best symbol by name, where that makes sense |
 | Anything else | Decided per quiz |
 
