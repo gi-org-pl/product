@@ -269,7 +269,7 @@ Only the first state is drawn, on the board and as the screen of the [phase stri
 
 ## Privacy and data handling
 - **The submission carries special-category data.** Answers to political questions, and demographics when they were given, go to the survey API and nowhere else. They are not sent to analytics, to error reporting, or written to a log in the browser.
-- **The result identifier is a bearer key.** Whoever has the results address can open the result. It appears in the address bar after leaving and in the e-mailed link, and is not sent to any third party from this phase.
+- **The result identifier names a result, not a person.** The results page is public: search engines may index it and AI crawlers may read it, because a result holds no personal data (decision of 2026-12-05). The identifier appears in the address bar after leaving and in the e-mailed link, and is not sent to any third party from this phase.
 - **The address passes through once.** It arrives from the [e-mail card](./results-saving-and-marketing.md) in memory, goes into one request to the link endpoint, and is dropped as soon as that request ends, whatever the answer. It is never written to storage, the address bar, analytics or error reporting, and never sent to the survey API.
 - **The address and the answers travel apart.** The submission goes to the survey API without the address; the link request goes to the link endpoint without any answer. The session identifier is the only thing both carry.
 - **The stored session is cleared on leaving.** Until then the answers and the demographics stay in the tab's storage, so that a refresh loses nothing.

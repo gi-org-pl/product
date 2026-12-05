@@ -361,7 +361,7 @@ One bad question never costs the quiz its others.
 - **It outlives the hand-in by one phase.** The answers stay stored while the result is calculated, so that a refresh there loses nothing. If the calculation fails and the tab stays open, they stay with it.
 - **Nothing is sent early.** No answer, topic or demographic value goes to the back-end, to analytics or to any third party before the hand-in, and the hand-in goes to the result endpoint only.
 - **The e-mail never meets the answers.** The address and the consent are never written to storage and never sent with the result. The request that carries them carries no answers and no demographics; what it may carry is specified with the [e-mail card](./results-saving-and-marketing.md).
-- **The identifier is a bearer key.** It is shown in the results address and nowhere else. It is not written to logs or analytics by this app.
+- **The identifier names a result, not a person.** The results page it opens is public and indexable (decision of 2026-12-05), as a result holds no personal data. The identifier is shown in the results address and nowhere else. It is not written to logs or analytics by this app.
 - **Demographics travel with the answers and nowhere else.** They are stored with them, sent in the same request, and removed with them.
 
 ## Failure modes

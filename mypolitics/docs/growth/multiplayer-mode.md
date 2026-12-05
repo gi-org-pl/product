@@ -34,7 +34,7 @@ What the documents say:
 - **Views must stay unlinked from a person** - [privacy and legal](../platform/privacy-and-legal.md) keep identity and views apart. A room where answers sit next to a name or nickname puts them together, at least for its length.
 - **No social graph** - [accounts](../platform/accounts.md) and [comparison modes](../modules/quiz/results/comparison/comparision-modes.md) are built so nobody finds people by name.
 - **A friend's result is someone else's data** - the comparison docs note that no consent flow made it explicit that it is shown to a second person, and a group would show it to many.
-- **An identifier is a bearer token** - whoever holds it sees the result.
+- **An identifier opens a public result** - result pages are public and indexable by decision (2026-12-05), so holding the identifier is not an access right; it only names the result.
 - **Age** - [privacy and legal](../platform/privacy-and-legal.md) say consent for special-category data starts at 16 and that we do not process personal data below that age, while anonymous use stays open to anyone.
 - **Telling people what they are changes the answers** - the checkpoint docs say so, and a group watching each other's answers is a stronger version of it.
 

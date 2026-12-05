@@ -23,10 +23,12 @@ The legal frame around it:
 - **Rights** - access, rectification, erasure, restriction and objection, with a route to the supervisory authority. Portability is not offered, because moving special-category data to another processor is the opposite of the promise.
 - **Two public documents** - the terms of service and the privacy policy say all of this to users. This doc is the product-side rule they are meant to describe.
 
+**Decision, 2026-12-05:** result pages (`/results/:id`) are indexable by search engines and readable by AI crawlers, because a result contains no personal data - it is views without identity. The earlier idea of treating the result identifier as a secret bearer key, and keeping results out of the index, is dropped. Related: [mypolitics-app issue #288](https://github.com/gi-org-pl/mypolitics-app/issues/288) and [PR #433](https://github.com/gi-org-pl/mypolitics-app/pull/433). What still has to hold is the separation above: a result page must never carry a name, an e-mail or anything that links the views to a person.
+
 Where the boundary gets tested, and has to hold:
 
 - **The results link** - an e-mail given for a saved result must not become an identity attached to answers - see [results saving and marketing](../modules/quiz/questionnaire/results-saving-and-marketing.md).
-- **Comparison identifiers** - a result identifier is a bearer key to a set of views, and it is deliberately not a person - see [comparison modes](../modules/quiz/results/comparison/comparision-modes.md).
+- **Comparison identifiers** - a result identifier names a set of views and is deliberately not a person. A result page holds no personal data, so it is public: search engines may index it and AI crawlers may read it (decision of 2026-12-05, see above) - see [comparison modes](../modules/quiz/results/comparison/comparision-modes.md).
 - **The respondent cookie** - a per-device respondent code is what makes results retrievable, and it is the closest thing to an identifier we hold.
 - **Exports and datasets** - the anonymisation boundary has to survive leaving the platform - see [anonymisation](../modules/data/datasets/anonymisation.md) and [publication](../modules/data/datasets/publication.md).
 - **[Analytics](./analytics.md) and third-party tags** - measurement scripts run on pages where people are answering political questions.
