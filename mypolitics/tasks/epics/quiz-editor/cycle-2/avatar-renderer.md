@@ -1,4 +1,4 @@
-<img alt="AvatarRenderer" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-avatar-generator.png" />
+<img alt="AvatarRenderer" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-avatar-generator.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -20,7 +20,7 @@ As anyone looking at an orientation, I want its avatar drawn sharp at every size
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/avatar-generator.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/avatar-generator.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Matches the V8 previews of the sample orientations.
 - [ ] No external SVG; unknown ids fall back per part.
@@ -57,9 +57,9 @@ describe("AvatarRenderer", () => {
 
 # Resources
 
-- [Spec: avatar generator](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/avatar-generator.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/avatar-generator.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
+- [Spec: avatar generator](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/avatar-generator.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/avatar-generator.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Orientacja - edycja (postać 01)](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-276747)
 - Frame: [Desktop / Orientacja - sylwetka (04)](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-278403)

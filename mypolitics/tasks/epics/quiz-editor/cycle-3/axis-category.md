@@ -1,4 +1,4 @@
-<img alt="AxisCategory" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-base-configuration.png" />
+<img alt="AxisCategory" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-base-configuration.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -19,7 +19,7 @@ As an author, I want to put an axis in a category and mark the axis that names i
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/base-configuration.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/base-configuration.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Writes `categoryId` and `groupLead`.
 
@@ -52,9 +52,9 @@ describe("AxisCategory", () => {
 
 # Resources
 
-- [Spec: base configuration](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/base-configuration.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/base-configuration.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
+- [Spec: base configuration](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/base-configuration.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/base-configuration.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Komponenty / Orientacje, osie, kategorie](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-294170)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)

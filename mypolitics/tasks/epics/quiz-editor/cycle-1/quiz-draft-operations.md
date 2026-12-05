@@ -20,7 +20,7 @@ As an author, I want every change I make to keep the quiz consistent, so that re
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Every row of the spec's Writing table has a test.
 - [ ] A property-based test applies random operation sequences and the document stays valid.
@@ -59,8 +59,8 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: json schema](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/json-schema.md)
+- [Spec: json schema](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

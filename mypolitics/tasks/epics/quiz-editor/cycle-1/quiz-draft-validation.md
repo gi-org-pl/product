@@ -1,4 +1,4 @@
-<img alt="QuizDraftValidation" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-shell.png" />
+<img alt="QuizDraftValidation" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-shell.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -21,11 +21,12 @@ As an author, I want to see exactly what is still missing before I can send my q
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] The sample quiz fixture yields the three items of the frame 'Do uzupełnienia - lista otwarta'.
 - [ ] The ready fixture yields no blocking item.
 - [ ] Each code has a test for when it appears and when it clears.
+- [ ] `module.references`: every module type with a missing required orientation or axis is listed, including after the axis or orientation it used is deleted.
 
 # Out of scope
 
@@ -38,6 +39,7 @@ describe("QuizDraftValidation", () => {
   it("The sample quiz fixture yields the three items of the frame 'Do uzupełnienia - lista otwarta'");
   it("The ready fixture yields no blocking item");
   it("Each code has a test for when it appears and when it clears");
+  it("`module.references`: every module type with a missing required orientation or axis is listed, including after the axis or orientation it used is deleted");
 });
 ```
 
@@ -60,9 +62,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/editor-shell.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/editor-shell.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
+- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/editor-shell.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/editor-shell.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Do uzupełnienia - lista otwarta](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-260487)
 - Frame: [Desktop / Gotowe do wysłania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-261086)
