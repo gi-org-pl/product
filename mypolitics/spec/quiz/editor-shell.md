@@ -46,6 +46,7 @@ Items are computed from the draft on every change. Each item has a code, a tab, 
 | `questions.few` | Fewer than 3 questions | Dodaj pytania (min. 3) |
 | `question.text` | A question with no text | Wpisz treść pytania |
 | `question.answers` | A question with fewer than 2 answers | Dodaj odpowiedzi |
+| `answer.text` | An answer whose text in the default language is empty after trimming (the questionnaire drops blank answers) | Wpisz treść odpowiedzi |
 | `question.unmatched` | No answer of a question has an effect | Żadna odpowiedź nie wpływa na wynik |
 | `axis.side` | A regular axis without exactly one orientation per side, or a compass axis with an empty side | Uzupełnij oś |
 | `modules.none` | No result module | Dodaj moduł wyników |
@@ -92,7 +93,7 @@ Entries: Orientacje, Typ orientacji, Osie, Bieguny, Symbol, Awatar, Języki quiz
 | Case | Behaviour |
 |---|---|
 | "Wyślij do sprawdzenia" | A confirm modal listing what is checked (content rules, answerable questions, a result that finishes) and saying the quiz can be withdrawn |
-| Confirmed | Status `in_review`; the editor is read-only under the banner "Quiz czeka na sprawdzenie" with "Wycofaj, aby edytować" |
+| Confirmed | The pending autosave is flushed and awaited, then the review is requested with that revision ([local drafts](./local-drafts.md), "Sending for review"); a failed save or a conflict keeps the draft editable. On success: status `in_review`; the editor is read-only under the banner "Quiz czeka na sprawdzenie" with "Wycofaj, aby edytować" |
 | "Wycofaj" | A confirm modal; then status `draft` |
 | A review note exists | Shown above the tabs until the next send |
 | Before integration | The status changes locally only; the modal says that sending to reviewers comes with accounts |

@@ -33,9 +33,9 @@ Not covered: the shape of a draft ([JSON schema](./json-schema.md)), the screens
 | Out | `create(draft)` | The saved revision | |
 | Out | `save(draft, expectedRevision)` | The new revision, or a conflict with the stored revision | |
 | Out | `remove(id)` | - | Removes its assets |
-| Out | `requestReview(id)`, `withdraw(id)` | The new revision | Locally a status change only |
+| Out | `requestReview(id, expectedRevision)`, `withdraw(id, expectedRevision)` | The new revision, or a conflict | Guarded by the revision like `save`. Locally a status change only |
 | Out | `putAsset(file)`, `getAssetUrl(ref)` | An asset reference; a URL to draw | Local: blob and object URL |
-| Out | `exportDraft(draft)`, `importFile(text)` | A `.json` file of the draft it is given; a new draft | The caller passes the document to export - the version in memory, so a recovery export after a failed save or a conflict keeps the unsaved edits. Assets are read from the store and embedded as data URIs |
+| Out | `exportDraft(draft)`, `importFile(text, options?)` | A `.json` file of the draft it is given; a new draft | The caller passes the document to export - the version in memory, so a recovery export after a failed save or a conflict keeps the unsaved edits. Assets are read from the store and embedded as data URIs |
 | Out | `importFromApi(surveyId)` | A new draft | Development builds only |
 | Out | `toAppSurvey(draft, language)` | The app's survey, orientations, axes and result modules | For "Wypróbuj" and the module previews |
 
@@ -51,14 +51,15 @@ The screens use only this interface. A memory adapter implements it for tests an
 | Another tab saves the open draft | This tab is told at once and shows the conflict on its next save |
 | Storage refuses the write (quota, private mode) | The save fails with that reason; the draft stays in memory and the shell shows "błąd zapisu" with retry and export |
 | The draft is `in_review` | Saves other than `withdraw` are refused |
+| Sending for review | The editor first awaits a save of the in-memory draft (a pending autosave is flushed, not dropped), then calls `requestReview` with the revision that save returned. A failed save, a conflict on the save, or a conflict on `requestReview` (another tab saved in between) leaves the draft `draft` and editable, with the same conflict handling as a save. So the document that goes to review is exactly the one the author validated |
 
 ### Files
 | Case | Behaviour |
 |---|---|
 | Export | One `.json` file of the document passed in, named after its title, with `schemaVersion` and every asset embedded |
 | Export after a failed save or a revision conflict | The editor passes its in-memory draft, so the file holds the unsaved edits, not the stored or the other tab's revision. The contract tests cover both cases |
-| Import of a valid file | Migrated, validated, stored as a new draft with a new id and `source: file` |
-| Import with "replace" of an open draft | Same id kept, revision continues |
+| Import of a valid file (no options) | Migrated, validated, stored as a new draft with a new id and `source: file` |
+| Import with `{ replace: { id, expectedRevision } }` | The file's content replaces draft `id`: the id of the target is kept, its revision continues (+1), and a stale `expectedRevision` is a conflict. The contract tests import the same file in both modes |
 | A file from a newer app | Imported read-only, with the message from the JSON schema spec |
 | Not JSON, or not a draft | Refused with the reason; nothing stored |
 | Export -> import in a clean browser | An equal document, apart from `id` and `source` |
