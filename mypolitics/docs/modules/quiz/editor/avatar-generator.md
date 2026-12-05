@@ -40,7 +40,7 @@ Every orientation has an avatar. It is built in the orientation form, not upload
 - No external SVG is ever drawn, which is the rule of mypolitics-app#250. The symbols of the avatar system are the icon set that issue asked for.
 - A linked image (a real logo or photo) stays possible for official quizzes, which keep theirs when imported.
 
-**Fairness.** The face does not carry the trait; clothing, props and the symbol do. Every preset uses the same neutral proportions and expression, and there are no real party logos or religious symbols.
+**Fairness.** The face does not carry the trait; clothing, props and the symbol do. Every preset uses the same neutral proportions and expression, and there are no real party logos. The approved 60-symbol library, which includes a cross, is allowed, and the quiz author chooses the symbol (decision of 2026-12-05, [mypolitics-app#491](https://github.com/gi-org-pl/mypolitics-app/issues/491)).
 
 ## Opportunity
 - Every orientation gets a recognisable face without anyone drawing or uploading anything.

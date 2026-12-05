@@ -54,7 +54,9 @@ The part table, swatches and the 60 symbols with their Polish names and four cat
 
 ## Rules and constraints
 - The face carries no trait: every preset has the same neutral proportions and expression.
-- No real party logos and no religious symbols in the library.
+- No real party logos in the library.
+- The approved 60-symbol library is allowed as it stands, including the cross ("krzyż", category "Wartości"). The symbol is chosen by the quiz author, and the library is not filtered by religion.
+- **Decision, 2026-12-05:** the earlier rule "no religious symbols in the library" is dropped; the approved library stays and the specification is changed to match ([mypolitics-app#491](https://github.com/gi-org-pl/mypolitics-app/issues/491)).
 
 ## Non-functional
 - The part library is split per style and loaded when first needed; a drawn avatar is memoised by its keys.
