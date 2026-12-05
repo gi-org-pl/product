@@ -35,7 +35,7 @@ Not covered: the shape of a draft ([JSON schema](./json-schema.md)), the screens
 | Out | `remove(id)` | - | Removes its assets |
 | Out | `requestReview(id)`, `withdraw(id)` | The new revision | Locally a status change only |
 | Out | `putAsset(file)`, `getAssetUrl(ref)` | An asset reference; a URL to draw | Local: blob and object URL |
-| Out | `exportFile(id)`, `importFile(text)` | A `.json` file; a new draft | Assets embedded as data URIs |
+| Out | `exportDraft(draft)`, `importFile(text)` | A `.json` file of the draft it is given; a new draft | The caller passes the document to export - the version in memory, so a recovery export after a failed save or a conflict keeps the unsaved edits. Assets are read from the store and embedded as data URIs |
 | Out | `importFromApi(surveyId)` | A new draft | Development builds only |
 | Out | `toAppSurvey(draft, language)` | The app's survey, orientations, axes and result modules | For "Wypróbuj" and the module previews |
 
@@ -55,7 +55,8 @@ The screens use only this interface. A memory adapter implements it for tests an
 ### Files
 | Case | Behaviour |
 |---|---|
-| Export | One `.json` file named after the title, with `schemaVersion` and every asset embedded |
+| Export | One `.json` file of the document passed in, named after its title, with `schemaVersion` and every asset embedded |
+| Export after a failed save or a revision conflict | The editor passes its in-memory draft, so the file holds the unsaved edits, not the stored or the other tab's revision. The contract tests cover both cases |
 | Import of a valid file | Migrated, validated, stored as a new draft with a new id and `source: file` |
 | Import with "replace" of an open draft | Same id kept, revision continues |
 | A file from a newer app | Imported read-only, with the message from the JSON schema spec |

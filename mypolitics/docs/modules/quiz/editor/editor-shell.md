@@ -43,6 +43,6 @@ GO, as approved by the owner on 2026-12-05. The rules for "ready to send" are:
 - each question has at least two answers, and at least one of them is matched
 - every regular axis has one orientation on each side
 - at least one result module
-- a result header that names its orientations
+- a result header that names its orientations, and every other module points at what its type needs (its orientations or axes)
 
 Soft limits: 500 questions, 12 answers per question, 100 orientations, 20 axes, 30 categories, 50 modules, a title of 120 characters. Deleting is a plain button in a confirm modal.

@@ -71,7 +71,8 @@ The parts every editor tab uses to show, place and pick orientations, and the fo
 |---|---|
 | New | "Nowa orientacja", "Dodaj orientację" creates it at the end of its kind |
 | Edit | The same form; changes apply on "Zapisz" |
-| Keys the form does not show (`name.m`, `name.f`, `slogan`, `hidden`, `official`, `image*`) | Kept untouched |
+| Keys the form does not show (`name.m`, `name.f`, `slogan`, `hidden`, `official`, `image*`) | Kept untouched by every edit except the one below |
+| Nazwa is changed on an orientation with gendered forms (`name.m`, `name.f`, from an import) | Beside the field: "Ta orientacja ma formę męską i żeńską - nowa nazwa zastąpi obie". On "Zapisz" the new name is written to `name` and both forms are removed, so the taker sees the new name. Other edits keep the forms |
 | Delete | The shared confirm modal lists where it is used (answers, axes, modules); confirmed, it is removed everywhere |
 | Computer | Two columns: fields left, avatar right; fixed height, scrolling body, sticky header and footer |
 | Phone | One column, full screen |

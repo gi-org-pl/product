@@ -50,6 +50,7 @@ Items are computed from the draft on every change. Each item has a code, a tab, 
 | `axis.side` | A regular axis without exactly one orientation per side, or a compass axis with an empty side | Uzupełnij oś |
 | `modules.none` | No result module | Dodaj moduł wyników |
 | `header.orientations` | The header module points at no orientation | Wskaż orientacje w nagłówku |
+| `module.references` | A module lacks what its type needs: ranking, archetype or traits without orientations; single axis without its orientation; double axis without its axis; axis set without an axis; compass without both its X and Y axis. Also after the axis or orientation it used was deleted | Uzupełnij moduł „{type}” |
 | `limit.*` | Over a soft limit: 500 questions, 12 answers, 100 orientations, 20 axes, 30 categories, 50 modules, 120 characters of title | Warning only, does not block sending |
 
 | Case | Behaviour |
@@ -124,8 +125,8 @@ Every delete uses one confirm modal: what will be removed and where it is used, 
 ## Failure modes
 | Failure | Behaviour |
 |---|---|
-| Save fails | Status "Nie zapisano" with retry and export; editing continues in memory |
-| Save conflict | A modal: reload the stored draft, or export this one first |
+| Save fails | Status "Nie zapisano" with retry and export of the version in memory; editing continues in memory |
+| Save conflict | A modal: reload the stored draft, or first export this tab's version from memory |
 
 ## Non-functional
 - Keyboard: every action reachable, tabs as a tab list, modals trap focus.
