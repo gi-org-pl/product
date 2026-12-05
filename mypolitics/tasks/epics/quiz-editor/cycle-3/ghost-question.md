@@ -1,0 +1,74 @@
+<img alt="GhostQuestion" src="https://raw.githubusercontent.com/gieniek-ai/product/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/assets/editor-questions-and-matching.png" />
+
+> **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
+
+# Story
+
+As an author, I want to start a new question by typing into the last card, so that adding questions is one step.
+
+# Component properties
+
+**Name:** `GhostQuestion`  
+**Location:** `src/components/editor/GhostQuestion/`  
+**Shared:** no  
+**Milestone:** M3 · **Size:** S
+
+# What to build
+
+- The outline card ('Pytanie n', dashed 'Kategoria', 'Wpisz treść nowego pytania'); typing creates the question in the filtered category.
+
+# Behaviour
+
+The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/questions-and-matching.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+
+- [ ] An empty quiz starts from it.
+
+# Unit test cases (BDD)
+
+```ts
+describe("GhostQuestion", () => {
+  it("An empty quiz starts from it");
+});
+```
+
+# Storybook stories
+
+- Outline
+- Empty quiz
+
+# Remember about standards
+
+- Use the standard colors palette, never add colors directly (check https://tailwindcss.com/docs/colors and our color palette in the `src/index.css` file and in [athena](https://github.com/gi-org-pl/athena/blob/main/src/index.css))
+- Create unit tests with Vitest for 100% of the code created if feasible (check our [testing convention](https://github.com/Generacja-Innowacja/gi-tech-standards/blob/main/docs/frontend/conventions/TESTING_CONVENTION.md))
+- Create a Storybook story for the component with all possible props variants of the component
+- Comply with [the component structure](https://github.com/Generacja-Innowacja/gi-tech-standards/blob/main/docs/frontend/conventions/COMPONENT_STRUCTURE.md)
+- No styling instructions are given on purpose: follow the Figma frames
+- Name the branch `feature/ghost-question-366`, following [Conventional Branch](https://conventional-branch.github.io/) - never keep a generated or default branch name
+
+# Dependencies
+
+- #363 QuestionCard
+
+# Resources
+
+- [Spec: questions and matching](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/questions-and-matching.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/questions-and-matching.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
+- Frame: [Desktop / Pytania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-248081)
+- Frame: [Desktop / Pusty quiz - Pytania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-195882)
+- Frame: [Phone / Pusty quiz - Pytania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-196302)
+- [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
+- [Storybook docs](https://storybook.js.org/docs/writing-stories)
+- [Vitest docs](https://vitest.dev/guide/)
+
+# Definition of Done
+
+- [ ] Code follows the folder structure, naming and component layout conventions
+- [ ] Unit tests added, BDD style, coverage ≥95% on changed files
+- [ ] Biome lint and TypeScript clean (no `any`, no `@ts-ignore` without comment)
+- [ ] Storybook story per state listed above
+- [ ] All user-visible strings wrapped in Lingui macros; `yarn i18n:extract` run and `.po` files committed
+- [ ] Checked at 1440 and 390 px against the frames
+- [ ] Every behaviour above is ticked
+- [ ] CI green: build, lint, test
