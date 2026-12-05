@@ -64,79 +64,89 @@ An orientation the API sends has two fields for its mark: `imageUrl` and `avatar
 | Any other image address (`.jpg`, `.png`, `.webp`, ...) | A picture that fills the whole circle - no inner margin; the outline of the circle stays as it is |
 | Absent | Nothing: the `avatar`, else the fallback (the disc in the orientation colour) |
 
-When both are present, the `avatar` is drawn and `imageUrl` is not.
+When both are present, the `avatar` is drawn and `imageUrl` is not (default until the owner answers question e).
 
-### `avatar` (PROPOSAL - awaiting owner decision)
-**Owner, 2026-12-05 17:58 UTC:** "avatar powinien mieć za to ustandaryzowany wzór zapisu jego konfiguracji w postaci stringa do 256 znaków - tak jak analizowaliśmy, są tu trzy opcje: emoji, osoba lub symbol - trzeba pokryć te wszystkie przypadki tutaj i zapewnić elastyczność naszego wzorca by łatwo można było w przyszłości dodawać nowe wzorce, elementy, zmieniać je itd. - wyjdź z pomysłem i przykładami zanim podejmiemy decyzję".
+### `avatar` (owner direction 2026-12-05 18:10: numeric ids; details awaiting confirmation)
+**Owner, 2026-12-05 17:58 UTC:** "avatar powinien mieć za to ustandaryzowany wzór zapisu jego konfiguracji w postaci stringa do 256 znaków - tak jak analizowaliśmy, są tu trzy opcje: emoji, osoba lub symbol - trzeba pokryć te wszystkie przypadki tutaj i zapewnić elastyczność naszego wzorca by łatwo można było w przyszłości dodawać nowe wzorce, elementy, zmieniać je itd."
 
-**What each option costs when the avatar system grows** (the requirement that decides between them):
+**Owner, 18:10 UTC:** "to nie musi być aż tak czytelne. Można zrobić to inaczej, identyfikatorami: wersja;rodzaj;klucz:wartosc;klucz:wartosc itd. tylko wtedy każdy element jest liczbą, każda wersja (1, 2, 3 - enum), rodzaj (1, 2, 3 - enum), klucz i wartosc też są liczbami enumami. to znacząco skróci długość i zoptymalizuje później mapowanie". **18:11 UTC:** "b) ok / c) emoji + kolor tła do wybrania / d) odpowiedziałem wyżej / w przypadku emoji można używać unicode number".
 
-| | New part or colour of a kind | New kind | Renamed value | Removed or reordered field |
-|---|---|---|---|---|
-| A. Keyed text | One row in the kind's key table; old strings stay valid | One kind word and its key table | One alias row; old strings stay valid | Nothing: keys are named |
-| B. Positional text | One position at the end; old strings stay valid | One kind letter and its position list | One alias row | A new version and a migration of every stored string |
-| C. Base64url JSON | One key | One kind value | One alias row | Nothing |
+**Cost of growth, stated first:** a new kind, key or value is **one new row in the registry** with the next free number; strings written before stay valid and mean the same. Nothing is ever renumbered or reused - a retired id stays reserved. Only a change that old readers cannot ignore (a key whose meaning changes) needs a new version.
 
-Lengths below count characters the way the browser counts a string (UTF-16 code units); the database column is 256 of them.
+#### Format
+`<version>;<kind>(;<key>:<value>)*` - every part a number.
 
-#### A. Keyed text (recommended)
-`<version>:<kind>(;<key>=<value>)*`
+- **Version**: `1` now.
+- **Kind**: `1` emoji, `2` person (the figure 01 and the silhouette 04), `3` symbol (the emblem 05). A new kind takes the next number.
+- **Keys** in ascending order, each once. A value equal to the default is left out, so one avatar has exactly one string.
+- **Values** are ids from the registry; `0` is "none" for a part that may be left out. Two kinds of value are not an enum:
+  - **an emoji** is its Unicode code points in hexadecimal, lower case, joined by `-` (the notation of Unicode charts and emoji image sets): 🇵🇱 is `1f1f5-1f1f1`. Skin tones, the zero-width joiner (`200d`) and variation selectors (`fe0f`) are code points like any other, so every emoji sequence is written the same way. Hexadecimal is shorter than decimal for emoji (`1f1f5` against `127477`).
+  - **a background colour** is an id of the orientation colour palette of the editor (the same list as the orientation's "Kolor"); left out, it is the orientation colour.
 
-- `version`: a whole number, `1` now. It changes only for a change old readers cannot ignore.
-- `kind`: `emoji`, `person` or `symbol`; a new kind is a new word.
-- Each kind has a table of short keys. Keys are written in alphabetical order. A value equal to the default (the preset's part or colour) is left out, so one avatar has exactly one string.
-- Keys of `person`: `l` look (`fig` the figure - style 01, `sil` the silhouette - style 04), `x` preset (`m`, `f`), `y` symbol, `f` face, `m` mouth, `h` hair (M), `hf`/`hb` hair at the front and back (K), `fh` facial hair, `g` glasses, `e` earrings, `t` top, `n` neck; colours `cs` skin, `ch` hair, `cfh` facial hair, `ct` top, `cti` top inside, `ctc` collar, `ctt` trim, `cn` neck, `ce` earrings. Keys of `symbol` (style 05): `y`. Keys of `emoji`: `e`.
-- Values are the ids of the part, swatch and symbol tables; `none` leaves out an optional part.
+#### Registry, version 1
+One table in the app, `src/constants/avatar/avatarRegistry.ts` (the only source of truth; the editor's keys and the drawing read their ids from it), mirrored here. Ids are append-only.
 
-| Example | String | Length |
+| Kind | Key | Values |
 |---|---|---|
-| Emoji | `1:emoji;e=🇵🇱` | 14 |
-| Emoji of several code points | `1:emoji;e=👩🏽‍🌾` | 17 |
-| Symbol (style 05) | `1:symbol;y=rose` | 15 |
-| Person, a typical one (left out: what equals the M preset) | `1:person;ch=brown;cn=black;cs=skin3;ct=beige;f=square;fh=beard;h=sidePart;l=fig;m=neutral;n=tie;t=suit;y=rose` | 109 |
-| Person, every slot set (K) | `1:person;ce=turquoise;cfh=grey;ch=platinum;cn=athRed;cs=skin1;ct=olive;ctc=oliveDark;cti=white;ctt=gold;e=drop;g=round;hb=bun;hf=cap;l=fig;m=lips;n=bowtie;t=uniform;x=f;y=eagle` | 176 |
-| A future kind (a monogram) | `1:monogram;t=NK;w=bold` | 22 |
-| Over the limit (a key with a 120-character value added) | `1:person;...;z=xxxx...` | about 300: refused when written; read as the fallback |
+| 1 emoji | 1 emoji | code points, see above |
+| 1 emoji | 2 background | id of the orientation palette; default: the orientation colour |
+| 2 person | 1 look | 1 figure (01), 2 silhouette (04); default 1 |
+| 2 person | 2 preset | 1 male, 2 female; default 1 |
+| 2 person | 3 symbol | symbol id 1-60; default: the best match for the name |
+| 2 person | 4 face | 1 oval, 2 square, 3 round, 4 long |
+| 2 person | 5 mouth | 1 neutral, 2 smile, 3 lips |
+| 2 person | 6 hair (male) | 1 crop, 2 side part, 3 quiff, 4 buzz, 5 slick, 6 receding, 7 wavy |
+| 2 person | 7 hair at the front (female) | 1 swept, 2 fringe, 3 part, 4 cap, 5 pixie |
+| 2 person | 8 hair at the back (female) | 1 bob, 2 long, 3 wavy, 4 ponytail, 5 bun, 6 pixie |
+| 2 person | 9 facial hair | 0 none, 1 stubble, 2 beard, 3 short beard, 4 moustache, 5 handlebar |
+| 2 person | 10 glasses | 0 none, 1 rectangular, 2 round |
+| 2 person | 11 earrings | 0 none, 1 stud, 2 drop |
+| 2 person | 12 top | 1 tee, 2 V-neck tee, 3 shirt, 4 open shirt, 5 polo, 6 sweater, 7 suit, 8 blazer, 9 scoop, 10 folk, 11 gingham, 12 uniform, 13 overshirt |
+| 2 person | 13 neck | 0 none, 1 tie, 2 striped tie, 3 dark tie, 4 bow tie |
+| 2 person | 14 skin colour | 1-5 (light to darker) |
+| 2 person | 15 hair colour | 1 platinum, 2 blonde, 3 dark blonde, 4 light brown, 5 brown, 6 dark, 7 salt, 8 grey |
+| 2 person | 16 facial hair colour | as 15 |
+| 2 person | 17-22 colours of the top, its inside, collar, trim, the neckwear, the earrings | 1 white, 2 cream, 3 beige, 4 sand, 5 khaki, 6 dark khaki, 7 olive, 8 dark olive, 9 green, 10 light blue, 11 blue, 12 navy, 13 slate, 14 black, 15 light grey, 16 yellow, 17 gold, 18 turquoise, 19 red |
+| 3 symbol | 1 symbol | symbol id 1-60 |
 
-Pros: readable in the database and the logs; a reader ignores what it does not know; adding is a table row. Cons: longer than B; the key tables must be kept short.
+Symbol ids follow the library: 1 rose, 2 leaf, 3 rainbow, 4 bulb, 5 EU flag, 6 scales, 7 heart, 8 snake, 9 cross, 10 wheat, 11 bow tie, 12 PL flag, 13 striped tie, 14 kotylion, 15 eagle, 16 star, 17 dove, 18 olive branch, 19 fist, 20 torch, 21 book, 22 gear, 23 factory, 24 house, 25 tree, 26 globe, 27 shield, 28 crown, 29 anchor, 30 key, 31 flame, 32 sun, 33 mountains, 34 wave, 35 coin, 36 chart, 37 accessibility, 38 family, 39 people, 40 ballot box, 41 megaphone, 42 chain, 43 broken chain, 44 padlock, 45 eye, 46 hourglass, 47 constitution, 48 parliament, 49 flag, 50 compass, 51 pin, 52 wrench, 53 atom, 54 recycling, 55 wind turbine, 56 solar panel, 57 car, 58 bicycle, 59 bus, 60 train.
 
-#### B. Positional text
-`<version>|<kind letter>|<field 1>|<field 2>|...`, each kind with a fixed order of fields; an empty field is the default.
-
-| Example | String | Length |
+#### Examples
+| Avatar | String | Length |
 |---|---|---|
-| Emoji | `1\|e\|🇵🇱` | 8 |
-| Symbol | `1\|s\|rose` | 8 |
-| Person, typical | `1\|p\|fig\|rose\|m\|square\|neutral\|sidePart\|\|\|beard\|\|\|suit\|tie\|skin3\|brown\|\|beige\|\|\|\|\|black\|` | 87 |
-| A future kind | `1\|n\|NK\|bold` | 11 |
-| Over the limit | cannot happen with today's tables (at most about 120) | |
+| Emoji 🇵🇱 on the orientation colour | `1;1;1:1f1f5-1f1f1` | 17 |
+| The same on background 7 | `1;1;1:1f1f5-1f1f1;2:7` | 21 |
+| Emoji of a ZWJ sequence with a skin tone (👩🏽‍🌾) on background 12 | `1;1;1:1f469-1f3fd-200d-1f33e;2:12` | 33 |
+| Symbol: rose | `1;3;1:1` | 7 |
+| Person, the identity "Międzynarodowy socjalista" (M; what equals the preset left out) | `1;2;3:1;4:2;5:1;6:2;9:2;12:7;13:1;14:3;15:5;17:3;21:14` | 54 |
+| The same as a silhouette (only the keys 04 draws) | `1;2;1:2;3:1;4:2;6:2;9:2` | 23 |
+| Person with every slot set (K) | `1;2;2:2;3:15;5:3;7:4;8:5;10:2;11:2;12:12;13:4;14:1;15:1;17:7;18:1;19:8;20:17;21:19;22:18` | 88 |
+| A future kind 4 (a monogram "NK", weight 2) | `1;4;1:4e-4b;2:2` | 15 |
 
-Pros: the shortest. Cons: unreadable without the order at hand; a field can never be removed or moved without a new version and a migration of every stored avatar - the opposite of "easy to change".
+The longest person possible with today's registry is under 100 characters; the 256 limit leaves room for about three times as many keys.
 
-#### C. Base64url of a JSON object
-`base64url({"v":1,"kind":"person","face":"square",...})`
-
-| Example | Length |
-|---|---|
-| Emoji | 55 |
-| Symbol | 52 |
-| Person, typical (long keys) | 319 - over the limit |
-| Person, typical (short keys of A) | 230 |
-| Person, every slot (short keys of A) | 356 - over the limit |
-
-Pros: any structure, standard tools. Cons: a third longer than A for the same content, so even with the short keys of A a person with every slot set (356) is over the limit; opaque in the database and the logs.
-
-#### Reading and writing (all options)
+#### Reading and writing
 | Case | Behaviour |
 |---|---|
-| Empty, unparsable, longer than 256, or an unknown version | The avatar is ignored: `imageUrl`, else the fallback |
-| An unknown kind | The same: `imageUrl`, else the fallback |
+| Empty, not of the form above, longer than 256, or an unknown version | The avatar is ignored: `imageUrl`, else the fallback |
+| An unknown kind | The same |
 | An unknown key | Ignored; the rest is read |
-| An unknown value | That element takes its default (the preset's part or colour, the default symbol); the rest draws |
-| A key written twice | The first one counts |
-| Writing | The current version, keys in alphabetical order, defaults left out; a string over 256 is never written (the editor never builds one: the longest possible person is about 176) |
+| An unknown or retired value | That element takes its default; the rest draws |
+| A key twice | The first counts |
+| An emoji that is not a valid code point sequence | The emoji kind falls back as an unknown value: the fallback |
+| Writing | Version 1, keys ascending, defaults left out; the editor cannot build a string over 256 |
+| `avatar` and `imageUrl` both set | The avatar is drawn (default; open question e) to the owner) |
 
-The editor keeps its avatar keys (`avatar.style`, `avatar.part.*`, ...) in the draft; the string is the form the avatar has in the API and in files, built from the keys and read back into them.
+**Traps.** The string is not self-describing: reading one, in the app, the database or a log, needs the registry of its version - accepted by the owner. Ids must never be renumbered or reused, also when a value is removed from the editor (it stays in the registry as retired, read as its replacement or as the default). The registry order is the contract, not the order of the editor's lists.
+
+The editor keeps its avatar keys (`avatar.style`, `avatar.part.*`, ...) in the draft; the string is the form the avatar has in the API and in files, built from the keys through the registry and read back into them.
+
+<details>
+<summary>Earlier options (before the owner's direction of 18:10)</summary>
+
+Three text encodings were proposed first - keyed text (`1:person;f=square;...`, typical person 109 characters), positional text (`1|p|fig|rose|...`, 87) and base64url JSON (typical person 319, over the limit). The owner chose numeric ids instead.
+
+</details>
 
 ## Rules and constraints
 - The face carries no trait: every preset has the same neutral proportions and expression.
