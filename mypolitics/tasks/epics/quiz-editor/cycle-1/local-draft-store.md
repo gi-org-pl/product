@@ -20,7 +20,7 @@ As a tester, I want my drafts and their images kept in this browser between visi
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Passes the contract suite of QuizDraftStore.
 - [ ] A draft survives a reload.
@@ -62,9 +62,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/local-drafts.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
+- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/local-drafts.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/docs/modules/quiz/editor/local-drafts.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

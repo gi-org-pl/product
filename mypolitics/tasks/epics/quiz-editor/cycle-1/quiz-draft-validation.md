@@ -1,4 +1,4 @@
-<img alt="QuizDraftValidation" src="https://raw.githubusercontent.com/gieniek-ai/product/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/assets/editor-shell.png" />
+<img alt="QuizDraftValidation" src="https://raw.githubusercontent.com/gieniek-ai/product/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/assets/editor-shell.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -21,7 +21,7 @@ As an author, I want to see exactly what is still missing before I can send my q
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] The sample quiz fixture yields the three items of the frame 'Do uzupełnienia - lista otwarta'.
 - [ ] The ready fixture yields no blocking item.
@@ -64,9 +64,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/editor-shell.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/editor-shell.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
+- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/editor-shell.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/docs/modules/quiz/editor/editor-shell.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0cdd800a17970f4c/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Do uzupełnienia - lista otwarta](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-260487)
 - Frame: [Desktop / Gotowe do wysłania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-261086)
