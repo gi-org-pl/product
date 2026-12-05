@@ -65,7 +65,7 @@ Positions are integers from 0, unique within their list (answers within their qu
 | Orientation | `name` | copies | Text | - |
 | | `name.m`, `name.f` | copies | Gendered forms (imported, kept, not edited in v1) | None |
 | | `description`, `fullDescription`, `slogan`, `explanation` | copies | Text (`slogan` kept, not edited in v1) | Empty |
-| | `color` | config | `#RRGGBB` from the palette | Palette colour by position |
+| | `color` | config | A palette id (written by the editor) or `#RRGGBB` (imported), see [the `color` field](./avatar-generator.md#the-color-field) | Palette colour by position |
 | | `website` | config | https URL | None |
 | | `avatar.style` | config | `01`, `04`, `05` | `05` |
 | | `avatar.symbol` | config | One of the 60 symbol ids | Suggested from the name |

@@ -64,10 +64,12 @@ An orientation the API sends has two fields for its mark: `imageUrl` and `avatar
 | Any other image address (`.jpg`, `.png`, `.webp`, ...) | A picture that fills the whole circle - no inner margin; the outline of the circle stays as it is |
 | Absent | Nothing: the `avatar`, else the fallback (the disc in the orientation colour) |
 
-When both are present, the `avatar` is drawn and `imageUrl` is not (default until the owner answers question e).
+When both are present, the `avatar` is drawn and `imageUrl` is not. **Decided, owner 2026-12-05 18:18 UTC:** "e) avatar jest ważniejszy niż imageurl - tak".
 
 ### `avatar` (owner direction 2026-12-05 18:10: numeric ids; details awaiting confirmation)
 **Owner, 2026-12-05 17:58 UTC:** "avatar powinien mieć za to ustandaryzowany wzór zapisu jego konfiguracji w postaci stringa do 256 znaków - tak jak analizowaliśmy, są tu trzy opcje: emoji, osoba lub symbol - trzeba pokryć te wszystkie przypadki tutaj i zapewnić elastyczność naszego wzorca by łatwo można było w przyszłości dodawać nowe wzorce, elementy, zmieniać je itd."
+
+**Owner, 18:18 UTC:** "f) szesnastkowo / g) w zasadzie to nie jest miejsce na to, orientacja ma już przecież pole color - tam trzeba pokryć wykrywanie hexa lub naszej palety / e) avatar jest ważniejszy niż imageurl - tak".
 
 **Owner, 18:10 UTC:** "to nie musi być aż tak czytelne. Można zrobić to inaczej, identyfikatorami: wersja;rodzaj;klucz:wartosc;klucz:wartosc itd. tylko wtedy każdy element jest liczbą, każda wersja (1, 2, 3 - enum), rodzaj (1, 2, 3 - enum), klucz i wartosc też są liczbami enumami. to znacząco skróci długość i zoptymalizuje później mapowanie". **18:11 UTC:** "b) ok / c) emoji + kolor tła do wybrania / d) odpowiedziałem wyżej / w przypadku emoji można używać unicode number".
 
@@ -81,15 +83,14 @@ When both are present, the `avatar` is drawn and `imageUrl` is not (default unti
 - **Keys** in ascending order, each once. A value equal to the default is left out, so one avatar has exactly one string.
 - **Values** are ids from the registry; `0` is "none" for a part that may be left out. Two kinds of value are not an enum:
   - **an emoji** is its Unicode code points in hexadecimal, lower case, joined by `-` (the notation of Unicode charts and emoji image sets): 🇵🇱 is `1f1f5-1f1f1`. Skin tones, the zero-width joiner (`200d`) and variation selectors (`fe0f`) are code points like any other, so every emoji sequence is written the same way. Hexadecimal is shorter than decimal for emoji (`1f1f5` against `127477`).
-  - **a background colour** is an id of the orientation colour palette of the editor (the same list as the orientation's "Kolor"); left out, it is the orientation colour.
+  - Every avatar - an emoji too - sits on the orientation's own `color` (see "The `color` field" below); the avatar string carries no colour of the disc. (A background key proposed earlier for the emoji was dropped before anything was released, so its number is simply free again.)
 
 #### Registry, version 1
 One table in the app, `src/constants/avatar/avatarRegistry.ts` (the only source of truth; the editor's keys and the drawing read their ids from it), mirrored here. Ids are append-only.
 
 | Kind | Key | Values |
 |---|---|---|
-| 1 emoji | 1 emoji | code points, see above |
-| 1 emoji | 2 background | id of the orientation palette; default: the orientation colour |
+| 1 emoji | 1 emoji | code points in hexadecimal, see above |
 | 2 person | 1 look | 1 figure (01), 2 silhouette (04); default 1 |
 | 2 person | 2 preset | 1 male, 2 female; default 1 |
 | 2 person | 3 symbol | symbol id 1-60; default: the best match for the name |
@@ -114,9 +115,8 @@ Symbol ids follow the library: 1 rose, 2 leaf, 3 rainbow, 4 bulb, 5 EU flag, 6 s
 #### Examples
 | Avatar | String | Length |
 |---|---|---|
-| Emoji 🇵🇱 on the orientation colour | `1;1;1:1f1f5-1f1f1` | 17 |
-| The same on background 7 | `1;1;1:1f1f5-1f1f1;2:7` | 21 |
-| Emoji of a ZWJ sequence with a skin tone (👩🏽‍🌾) on background 12 | `1;1;1:1f469-1f3fd-200d-1f33e;2:12` | 33 |
+| Emoji 🇵🇱 (on the orientation colour, as every avatar) | `1;1;1:1f1f5-1f1f1` | 17 |
+| Emoji of a ZWJ sequence with a skin tone (👩🏽‍🌾) | `1;1;1:1f469-1f3fd-200d-1f33e` | 28 |
 | Symbol: rose | `1;3;1:1` | 7 |
 | Person, the identity "Międzynarodowy socjalista" (M; what equals the preset left out) | `1;2;3:1;4:2;5:1;6:2;9:2;12:7;13:1;14:3;15:5;17:3;21:14` | 54 |
 | The same as a silhouette (only the keys 04 draws) | `1;2;1:2;3:1;4:2;6:2;9:2` | 23 |
@@ -135,7 +135,19 @@ The longest person possible with today's registry is under 100 characters; the 2
 | A key twice | The first counts |
 | An emoji that is not a valid code point sequence | The emoji kind falls back as an unknown value: the fallback |
 | Writing | Version 1, keys ascending, defaults left out; the editor cannot build a string over 256 |
-| `avatar` and `imageUrl` both set | The avatar is drawn (default; open question e) to the owner) |
+| `avatar` and `imageUrl` both set | The avatar is drawn (decided 18:18) |
+
+#### The `color` field
+The disc of every avatar - and of an image or of nothing - is the orientation's `color`. It holds either a hex colour or a colour of our palette, told apart by their form:
+
+| `color` | Read as |
+|---|---|
+| `#rgb` or `#rrggbb` (any case) | That colour |
+| A whole number (`1`, `2`, ...) | The palette colour with that id - the palette of the editor's "Kolor" select, a registry of its own: ids append-only, never reused |
+| Another CSS colour notation the app accepts today (`rgb()`, `hsl()`, `oklch()`, ...) | That colour, as today (data the API already sends) |
+| Anything else, or an unknown palette id | The grey of a bar without a colour, as today |
+
+The editor writes palette ids (so a quiz follows the palette if a colour is ever refined); colours that come with an import stay as they are.
 
 **Traps.** The string is not self-describing: reading one, in the app, the database or a log, needs the registry of its version - accepted by the owner. Ids must never be renumbered or reused, also when a value is removed from the editor (it stays in the registry as retired, read as its replacement or as the default). The registry order is the contract, not the order of the editor's lists.
 
