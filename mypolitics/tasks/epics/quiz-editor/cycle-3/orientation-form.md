@@ -1,4 +1,4 @@
-<img alt="OrientationForm" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-orientations.png" />
+<img alt="OrientationForm" src="https://raw.githubusercontent.com/gieniek-ai/product/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/assets/editor-orientations.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -21,7 +21,7 @@ As an author, I want one form to create or edit an orientation with its avatar i
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/orientations.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/orientations.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Name required; website https only.
 - [ ] Every case of the spec's Form table.
@@ -67,9 +67,9 @@ describe("OrientationForm", () => {
 
 # Resources
 
-- [Spec: orientations](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/orientations.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/orientations.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: orientations](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/orientations.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/orientations.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Orientacja - nowa](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-284169)
 - Frame: [Desktop / Orientacja - wybór koloru](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-285557)

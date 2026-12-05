@@ -1,4 +1,4 @@
-<img alt="EditorBasicsTab" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-base-configuration.png" />
+<img alt="EditorBasicsTab" src="https://raw.githubusercontent.com/gieniek-ai/product/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/assets/editor-base-configuration.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -19,7 +19,7 @@ As an author, I want the basics of my quiz on one tab - description, axes, image
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/base-configuration.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/base-configuration.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Matches the Podstawy frames on a computer and a phone.
 
@@ -61,9 +61,9 @@ None: a page-level composition, checked against its frames and in the e2e paths.
 
 # Resources
 
-- [Spec: base configuration](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/base-configuration.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/base-configuration.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: base configuration](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/base-configuration.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/base-configuration.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Podstawy](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-196439)
 - Frame: [Desktop / Podstawy - błąd obrazu](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-197112)

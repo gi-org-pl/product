@@ -20,7 +20,7 @@ As an author, I want my changes saved automatically and to be told when saving f
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Works with the memory adapter in tests and stories.
 - [ ] Every row of the spec's Saving table has a test.
@@ -60,9 +60,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/local-drafts.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/local-drafts.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/local-drafts.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

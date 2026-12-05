@@ -1,4 +1,4 @@
-<img alt="OrientationPicker" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-orientations.png" />
+<img alt="OrientationPicker" src="https://raw.githubusercontent.com/gieniek-ai/product/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/assets/editor-orientations.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -21,7 +21,7 @@ As an author on any device, I want to pick orientations from a searchable list, 
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/orientations.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/orientations.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Keyboard and screen-reader operable.
 - [ ] Replaces every earlier picker of the design.
@@ -62,9 +62,9 @@ describe("OrientationPicker", () => {
 
 # Resources
 
-- [Spec: orientations](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/orientations.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/orientations.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: orientations](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/orientations.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/orientations.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Phone / Pytania - wybór orientacji](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-253126)
 - Frame: [Phone / Podstawy - wybór orientacji do osi](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-199567)

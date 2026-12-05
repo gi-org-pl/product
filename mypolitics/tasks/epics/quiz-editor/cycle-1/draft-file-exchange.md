@@ -14,15 +14,16 @@ As a tester, I want to export a draft to a file and import it elsewhere, so that
 # What to build
 
 - `exportDraft(draft)`: export the document it is given (the in-memory version, so a recovery export keeps unsaved edits) as `.json` named after its title, with `schemaVersion` and assets embedded as data URIs.
-- Import from a file or pasted text: parse, migrate, validate, store as a new draft (`source: file`) or replace an open one.
+- `importFile(text, options?)`: parse, migrate, validate; without options store as a new draft (`source: file`); with `{ replace: { id, expectedRevision } }` replace that draft keeping its id, revision +1, conflict on a stale revision.
 - Clear refusal reasons for non-JSON, non-draft and newer-version files.
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Export then import in a clean store gives an equal document apart from `id` and `source`.
 - [ ] After a failed save and after a revision conflict, the exported file holds the unsaved in-memory edits.
+- [ ] The same file imported in both modes: a new draft, and a replacement of the target with its id kept.
 - [ ] Every row of the spec's Files table has a test.
 
 # Out of scope
@@ -35,6 +36,7 @@ The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f04605812
 describe("DraftFileExchange", () => {
   it("Export then import in a clean store gives an equal document apart from `id` and `source`");
   it("After a failed save and after a revision conflict, the exported file holds the unsaved in-memory edits");
+  it("The same file imported in both modes: a new draft, and a replacement of the target with its id kept");
   it("Every row of the spec's Files table has a test");
 });
 ```
@@ -59,9 +61,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/local-drafts.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/local-drafts.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/local-drafts.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/local-drafts.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

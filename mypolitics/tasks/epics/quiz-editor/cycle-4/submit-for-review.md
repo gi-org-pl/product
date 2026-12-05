@@ -1,4 +1,4 @@
-<img alt="SubmitForReview" src="https://raw.githubusercontent.com/gieniek-ai/product/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/assets/editor-shell.png" />
+<img alt="SubmitForReview" src="https://raw.githubusercontent.com/gieniek-ai/product/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/assets/editor-shell.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -16,11 +16,11 @@ As an author, I want to send my finished quiz for review and withdraw it if I ch
 # What to build
 
 - The confirm modal listing what is checked; the 'Quiz czeka na sprawdzenie' banner with a read-only editor; withdraw with confirm; the review note.
-- Locally `requestReview` / `withdraw` of the store; the modal says sending to reviewers comes with accounts.
+- Confirming flushes and awaits the pending autosave, then calls `requestReview` with that revision; a failed save or a conflict keeps the draft editable. Locally `requestReview` / `withdraw` of the store; the modal says sending to reviewers comes with accounts.
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Every row of the spec's 'Sending and withdrawing' table.
 
@@ -56,9 +56,9 @@ describe("SubmitForReview", () => {
 
 # Resources
 
-- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/editor-shell.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/docs/modules/quiz/editor/editor-shell.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5249d2cc7feb8be7f0460581275f8e979443170/mypolitics/spec/quiz/json-schema.md)
+- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/editor-shell.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/docs/modules/quiz/editor/editor-shell.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/47ac8464b7e3d1f60ddf8583dd0c948acd65d876/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Gotowe do wysłania](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-261086)
 - Frame: [Desktop / Wysyłanie - potwierdzenie](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-261469)
