@@ -22,7 +22,7 @@ Not covered: the shape of a draft ([JSON schema](./json-schema.md)), the screens
 | Store | Holds | Rules |
 |---|---|---|
 | Drafts | One record per draft: the document, `updatedAt` | Keyed by draft id |
-| Assets | One blob per asset id | Deleted with the draft that holds it |
+| Assets | One blob per asset id, owned by exactly one draft | Deleted with the draft that owns it. A draft created from another (import as a new draft, duplicate, copy) gets new asset ids and its own copies of the blobs, with `image.*` keys remapped, so no blob is ever shared |
 | Draft summary | `id`, title in the default language, `status`, `updatedAt`, counts of questions and orientations | Derived for the list |
 
 ## Interface
@@ -62,12 +62,14 @@ The screens use only this interface. A memory adapter implements it for tests an
 | Import with `{ replace: { id, expectedRevision } }` | The file's content replaces draft `id`: the id of the target is kept, its revision continues (+1), and a stale `expectedRevision` is a conflict. The contract tests import the same file in both modes |
 | A file from a newer app | Imported read-only, with the message from the JSON schema spec |
 | Not JSON, or not a draft | Refused with the reason; nothing stored |
-| Export -> import in a clean browser | An equal document, apart from `id` and `source` |
+| Export -> import in a clean browser | An equal document, apart from `id`, `source` and asset ids |
+| The same file imported twice as new drafts, then one deleted | The other draft keeps its banner and logo (contract test) |
 
 ### Importing a public quiz
 | Case | Behaviour |
 |---|---|
 | A quiz is read | Once per supported language, merged into one draft keeping the API's ids, `source: api` |
+| Quiz metadata | `averageFinishTime`, `algorithm` and whether the quiz is official are kept as quiz keys (`averageFinishTime`, `algorithm`, `official`) exactly as sent |
 | An orientation name, image or description packed as JSON (old quizzes) | Unpacked with the universal orientation reading into keys: `name`, `name.m`, `name.f`, `slogan`, `website`, `hidden`, `official`, `image.m`, `image.f`, `fullDescription` |
 | An axis name packed with a category and a lead flag | Category resolved by name to `categoryId`; the flag to `groupLead` |
 | API orientation type | `PARTY` -> `organisation` (a candidate stays `organisation` on import; the author may change it), `IDEOLOGY` -> `idea`, `IDENTITY` -> `identity`, `COMPASS` -> `pole`, anything else -> `other` |
@@ -81,7 +83,7 @@ The screens use only this interface. A memory adapter implements it for tests an
 ### To the app
 | Case | Behaviour |
 |---|---|
-| A draft is mapped for one language | The app's survey types exactly as the API reading produces them for an imported live quiz |
+| A draft is mapped for one language | The app's survey types exactly as the API reading produces them for an imported live quiz, including `averageFinishTime`, `algorithm` and `isOfficial` from the quiz keys (defaults for a new quiz: no average time, `default`, not official) |
 | A copy is missing in that language | The default language's text |
 | A custom answer | A custom answer of the answer model |
 | A scale answer | The mapped possible answer carries its `step` explicitly. The answer model uses an explicit step when present and reads the text only when there is none, so edited, translated or new labels ("Zdecydowanie się zgadzam") are still scale answers |
