@@ -9,7 +9,7 @@ As an author, I want to start a new question by typing into the last card, so th
 # Component properties
 
 **Name:** `GhostQuestion`  
-**Location:** `src/components/editor/GhostQuestion/`  
+**Location:** `src/components/editor/GhostQuestion/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

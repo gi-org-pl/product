@@ -9,7 +9,7 @@ As an author, I want to pick what sort of thing an orientation is from a clear l
 # Component properties
 
 **Name:** `OrientationTypeSelect`  
-**Location:** `src/components/editor/OrientationTypeSelect/`  
+**Location:** `src/components/editor/OrientationTypeSelect/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** S
 

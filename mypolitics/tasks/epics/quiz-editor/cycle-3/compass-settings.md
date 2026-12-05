@@ -9,7 +9,7 @@ As an author, I want to set the compass axes, quarter colours and names on a sma
 # Component properties
 
 **Name:** `CompassSettings`  
-**Location:** `src/components/editor/CompassSettings/`  
+**Location:** `src/components/editor/CompassSettings/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

@@ -9,7 +9,7 @@ As an author, I want to add a result module from a short list of types, so that 
 # Component properties
 
 **Name:** `AddModuleMenu`  
-**Location:** `src/components/editor/AddModuleMenu/`  
+**Location:** `src/components/editor/AddModuleMenu/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

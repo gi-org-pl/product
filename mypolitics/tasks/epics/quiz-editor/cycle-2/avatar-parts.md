@@ -9,7 +9,7 @@ As an author, I want to change my character part by part with real previews, so 
 # Component properties
 
 **Name:** `AvatarParts`  
-**Location:** `src/components/editor/AvatarParts/`  
+**Location:** `src/components/editor/AvatarParts/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M2 · **Size:** L
 

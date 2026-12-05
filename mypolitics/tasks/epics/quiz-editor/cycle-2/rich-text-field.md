@@ -9,7 +9,7 @@ As an author, I want to format my quiz description like in any text editor, so t
 # Component properties
 
 **Name:** `RichTextField`  
-**Location:** `src/components/editor/RichTextField/`  
+**Location:** `src/components/editor/RichTextField/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** M
 

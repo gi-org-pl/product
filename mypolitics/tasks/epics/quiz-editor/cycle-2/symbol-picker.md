@@ -9,7 +9,7 @@ As an author, I want to find a fitting symbol by name or category, so that my or
 # Component properties
 
 **Name:** `SymbolPicker`  
-**Location:** `src/components/editor/SymbolPicker/`  
+**Location:** `src/components/editor/SymbolPicker/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M2 · **Size:** M
 

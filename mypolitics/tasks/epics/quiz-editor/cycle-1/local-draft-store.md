@@ -7,7 +7,7 @@ As a tester, I want my drafts and their images kept in this browser between visi
 # Component properties
 
 **Name:** `LocalDraftStore`  
-**Location:** `src/services/draft-store/local/`  
+**Location:** `src/services/draft-store/client/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M0 · **Size:** M
 

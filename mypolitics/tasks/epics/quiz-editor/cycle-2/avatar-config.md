@@ -9,7 +9,7 @@ As an author, I want an avatar that is just a few settings of my orientation, so
 # Component properties
 
 **Name:** `AvatarConfig`  
-**Location:** `src/domain/avatar/`  
+**Location:** `src/domain/avatar/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M2 · **Size:** S
 

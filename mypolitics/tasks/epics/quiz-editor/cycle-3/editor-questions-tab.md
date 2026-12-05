@@ -9,7 +9,7 @@ As an author, I want all my questions on one tab with search and category filter
 # Component properties
 
 **Name:** `EditorQuestionsTab`  
-**Location:** `src/components/editor/EditorQuestionsTab/`  
+**Location:** `src/components/editor/EditorQuestionsTab/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

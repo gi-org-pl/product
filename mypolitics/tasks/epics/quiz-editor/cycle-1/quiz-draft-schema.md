@@ -7,7 +7,7 @@ As a developer of any part of the editor, I want one typed, validated definition
 # Component properties
 
 **Name:** `QuizDraftSchema`  
-**Location:** `src/domain/quiz-draft/schema/`  
+**Location:** `src/services/draft-store/schemas/quizDraft.ts`, `src/types/quiz-draft.ts`, `src/constants/quiz-draft.ts`, `src/utils/quiz-draft/` (`keys/`, `answers/`, `read/`) (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** L
 

@@ -7,7 +7,7 @@ As a tester, I want to export a draft to a file and import it elsewhere, so that
 # Component properties
 
 **Name:** `DraftFileExchange`  
-**Location:** `src/services/draft-store/file/`  
+**Location:** `src/services/draft-store/utils/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M0 · **Size:** S
 

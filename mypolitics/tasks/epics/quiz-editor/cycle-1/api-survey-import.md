@@ -7,7 +7,7 @@ As a member of the team, I want to pull a live myPolitics quiz into a local draf
 # Component properties
 
 **Name:** `ApiSurveyImport`  
-**Location:** `src/services/draft-store/api-import/`  
+**Location:** `src/services/draft-store/utils/api-import/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M0 · **Size:** M
 

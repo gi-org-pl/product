@@ -9,7 +9,7 @@ As an author, I want each module's settings in a panel built from its options, s
 # Component properties
 
 **Name:** `ModuleSettingsPanel`  
-**Location:** `src/components/editor/ModuleSettingsPanel/`  
+**Location:** `src/components/editor/ModuleSettingsPanel/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

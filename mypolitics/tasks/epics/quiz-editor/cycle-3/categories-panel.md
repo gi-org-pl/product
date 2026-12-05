@@ -9,7 +9,7 @@ As an author, I want to manage categories - names, visibility and importance - i
 # Component properties
 
 **Name:** `CategoriesPanel`  
-**Location:** `src/components/editor/CategoriesPanel/`  
+**Location:** `src/components/editor/CategoriesPanel/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

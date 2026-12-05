@@ -9,7 +9,7 @@ As an author, I want to drag orientations onto answers and axes and reorder list
 # Component properties
 
 **Name:** `EditorDragAndDrop`  
-**Location:** `src/components/editor/EditorDragAndDrop/`  
+**Location:** `src/components/editor/EditorDragAndDrop/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** M
 

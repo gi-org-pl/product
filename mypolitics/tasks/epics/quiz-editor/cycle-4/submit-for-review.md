@@ -9,7 +9,7 @@ As an author, I want to send my finished quiz for review and withdraw it if I ch
 # Component properties
 
 **Name:** `SubmitForReview`  
-**Location:** `src/components/editor/SubmitForReview/`  
+**Location:** `src/components/editor/SubmitForReview/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** M
 

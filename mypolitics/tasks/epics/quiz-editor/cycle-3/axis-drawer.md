@@ -9,7 +9,7 @@ As an author, I want to fix an axis from the result tab, so that I do not have t
 # Component properties
 
 **Name:** `AxisDrawer`  
-**Location:** `src/components/editor/AxisDrawer/`  
+**Location:** `src/components/editor/AxisDrawer/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

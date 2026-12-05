@@ -9,7 +9,7 @@ As an author, I want to set how much a category counts from four clear values, s
 # Component properties
 
 **Name:** `CategoryImportance`  
-**Location:** `src/components/editor/CategoryImportance/`  
+**Location:** `src/components/editor/CategoryImportance/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** S
 

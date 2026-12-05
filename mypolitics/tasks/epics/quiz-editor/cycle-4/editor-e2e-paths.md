@@ -9,7 +9,7 @@ As the team, we want the main paths of the editor tested end to end, so that a c
 # Component properties
 
 **Name:** `EditorE2EPaths`  
-**Location:** `e2e/editor/`  
+**Location:** `e2e/editor/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** M
 

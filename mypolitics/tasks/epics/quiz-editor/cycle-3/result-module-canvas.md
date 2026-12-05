@@ -9,7 +9,7 @@ As an author, I want to see my result screen as takers will, with sample values,
 # Component properties
 
 **Name:** `ResultModuleCanvas`  
-**Location:** `src/components/editor/ResultModuleCanvas/`  
+**Location:** `src/components/editor/ResultModuleCanvas/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

@@ -9,7 +9,7 @@ As a tester, I want the editor at stable addresses on the development site, so t
 # Component properties
 
 **Name:** `EditorRoutes`  
-**Location:** `src/pages/`  
+**Location:** `src/pages/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** S
 

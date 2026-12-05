@@ -9,7 +9,7 @@ As an author, I want to put an axis in a category and mark the axis that names i
 # Component properties
 
 **Name:** `AxisCategory`  
-**Location:** `src/components/editor/AxisCategory/`  
+**Location:** `src/components/editor/AxisCategory/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

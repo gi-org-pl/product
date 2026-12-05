@@ -9,7 +9,7 @@ As an author, I want to see and set the languages of my quiz, so that I know whi
 # Component properties
 
 **Name:** `LanguagesSection`  
-**Location:** `src/components/editor/LanguagesSection/`  
+**Location:** `src/components/editor/LanguagesSection/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

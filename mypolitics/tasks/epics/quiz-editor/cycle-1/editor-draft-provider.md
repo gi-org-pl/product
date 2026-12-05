@@ -7,7 +7,7 @@ As an author, I want my changes saved automatically and to be told when saving f
 # Component properties
 
 **Name:** `EditorDraftProvider`  
-**Location:** `src/components/editor/EditorDraftProvider/`  
+**Location:** `src/components/editor/EditorDraftProvider/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M0 · **Size:** M
 

@@ -9,7 +9,7 @@ As an author, I want to see my avatar where takers will see it, so that I know i
 # Component properties
 
 **Name:** `AvatarPreview`  
-**Location:** `src/components/editor/AvatarPreview/`  
+**Location:** `src/components/editor/AvatarPreview/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M2 · **Size:** S
 

@@ -9,7 +9,7 @@ As an author, I want to set how much an answer counts in one tap, so that weight
 # Component properties
 
 **Name:** `WeightMenu`  
-**Location:** `src/components/editor/WeightMenu/`  
+**Location:** `src/components/editor/WeightMenu/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** S
 

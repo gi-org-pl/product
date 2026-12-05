@@ -9,7 +9,7 @@ As an author, I want the basics of my quiz on one tab - description, axes, image
 # Component properties
 
 **Name:** `EditorBasicsTab`  
-**Location:** `src/components/editor/EditorBasicsTab/`  
+**Location:** `src/components/editor/EditorBasicsTab/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

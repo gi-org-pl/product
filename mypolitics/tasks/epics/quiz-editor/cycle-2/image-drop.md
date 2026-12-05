@@ -9,7 +9,7 @@ As an author, I want to drop a banner or logo and see at once if it fits, so tha
 # Component properties
 
 **Name:** `ImageDrop`  
-**Location:** `src/components/editor/ImageDrop/`  
+**Location:** `src/components/editor/ImageDrop/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** S
 

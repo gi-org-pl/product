@@ -9,7 +9,7 @@ As someone starting a quiz, I want to begin from scratch, from another quiz or f
 # Component properties
 
 **Name:** `EditorStart`  
-**Location:** `src/components/editor/EditorStart/`  
+**Location:** `src/components/editor/EditorStart/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** M
 

@@ -9,7 +9,7 @@ As an author, I want to say which orientations each answer supports, so that the
 # Component properties
 
 **Name:** `AnswerMatching`  
-**Location:** `src/components/editor/AnswerMatching/`  
+**Location:** `src/components/editor/AnswerMatching/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

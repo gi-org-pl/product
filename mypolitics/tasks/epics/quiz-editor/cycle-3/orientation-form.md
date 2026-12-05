@@ -9,7 +9,7 @@ As an author, I want one form to create or edit an orientation with its avatar i
 # Component properties
 
 **Name:** `OrientationForm`  
-**Location:** `src/components/editor/OrientationForm/`  
+**Location:** `src/components/editor/OrientationForm/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** L
 

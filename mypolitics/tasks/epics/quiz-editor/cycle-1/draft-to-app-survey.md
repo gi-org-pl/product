@@ -7,7 +7,7 @@ As an author, I want my draft to run in the real questionnaire and result screen
 # Component properties
 
 **Name:** `DraftToAppSurvey`  
-**Location:** `src/domain/quiz-draft/toAppSurvey/`  
+**Location:** `src/utils/quiz-draft/to-app/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** M
 

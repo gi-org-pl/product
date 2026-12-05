@@ -9,7 +9,7 @@ As an author, I want one clear place to drop or add orientations, so that answer
 # Component properties
 
 **Name:** `OrientationSlot`  
-**Location:** `src/components/shared/OrientationSlot/`  
+**Location:** `src/components/shared/OrientationSlot/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M1 · **Size:** S
 

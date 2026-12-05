@@ -9,7 +9,7 @@ As an author, I want to write answers, place them on the agreement scale or mark
 # Component properties
 
 **Name:** `AnswerList`  
-**Location:** `src/components/editor/AnswerList/`  
+**Location:** `src/components/editor/AnswerList/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

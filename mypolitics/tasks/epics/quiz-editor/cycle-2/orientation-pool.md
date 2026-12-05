@@ -9,7 +9,7 @@ As an author, I want all my orientations next to my work, grouped by kind and se
 # Component properties
 
 **Name:** `OrientationPool`  
-**Location:** `src/components/editor/OrientationPool/`  
+**Location:** `src/components/editor/OrientationPool/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** M
 

@@ -7,7 +7,7 @@ As a tester who saved a draft weeks ago, I want it to open after the editor's da
 # Component properties
 
 **Name:** `QuizDraftMigrations`  
-**Location:** `src/domain/quiz-draft/migrations/`  
+**Location:** `src/utils/quiz-draft/migrations/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** S
 

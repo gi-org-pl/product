@@ -9,7 +9,7 @@ As an author, I want to start a new axis by just typing or dropping, so that add
 # Component properties
 
 **Name:** `GhostAxis`  
-**Location:** `src/components/editor/GhostAxis/`  
+**Location:** `src/components/editor/GhostAxis/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

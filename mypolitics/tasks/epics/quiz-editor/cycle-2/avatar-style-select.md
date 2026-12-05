@@ -9,7 +9,7 @@ As an author, I want to see my orientation in each avatar style before I pick on
 # Component properties
 
 **Name:** `AvatarStyleSelect`  
-**Location:** `src/components/editor/AvatarStyleSelect/`  
+**Location:** `src/components/editor/AvatarStyleSelect/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M2 · **Size:** S
 

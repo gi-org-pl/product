@@ -9,7 +9,7 @@ As an author, I want every orientation shown the same way - its avatar and its n
 # Component properties
 
 **Name:** `OrientationPill`  
-**Location:** `src/components/shared/OrientationPill/`  
+**Location:** `src/components/shared/OrientationPill/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M1 · **Size:** S
 

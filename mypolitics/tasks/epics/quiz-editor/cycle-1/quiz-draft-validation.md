@@ -9,7 +9,7 @@ As an author, I want to see exactly what is still missing before I can send my q
 # Component properties
 
 **Name:** `QuizDraftValidation`  
-**Location:** `src/domain/quiz-draft/validation/`  
+**Location:** `src/utils/quiz-draft/validation/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** M
 

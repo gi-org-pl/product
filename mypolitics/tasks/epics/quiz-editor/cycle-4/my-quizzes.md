@@ -11,7 +11,7 @@ As an author, I want a list of my drafts with their status, so that I can return
 # Component properties
 
 **Name:** `MyQuizzes`  
-**Location:** `src/components/editor/MyQuizzes/`  
+**Location:** `src/components/editor/MyQuizzes/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** M
 

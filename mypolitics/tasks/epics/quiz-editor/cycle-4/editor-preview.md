@@ -9,7 +9,7 @@ As an author, I want to take my own quiz and see its real result screen, so that
 # Component properties
 
 **Name:** `EditorPreview`  
-**Location:** `src/components/editor/EditorPreview/`  
+**Location:** `src/components/editor/EditorPreview/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M4 · **Size:** M
 

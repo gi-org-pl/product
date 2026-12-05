@@ -7,7 +7,7 @@ As a developer, I want realistic drafts for tests and stories, so that every com
 # Component properties
 
 **Name:** `EditorFixtures`  
-**Location:** `src/domain/quiz-draft/fixtures/`  
+**Location:** `src/utils/quiz-draft/` (`*.fixtures.ts` files) (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** S
 

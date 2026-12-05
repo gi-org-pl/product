@@ -9,7 +9,7 @@ As an author, I want each question as a card I can open, move and manage, so tha
 # Component properties
 
 **Name:** `QuestionCard`  
-**Location:** `src/components/editor/QuestionCard/`  
+**Location:** `src/components/editor/QuestionCard/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 

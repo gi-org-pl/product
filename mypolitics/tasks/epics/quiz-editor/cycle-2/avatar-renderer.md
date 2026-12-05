@@ -9,7 +9,7 @@ As anyone looking at an orientation, I want its avatar drawn sharp at every size
 # Component properties
 
 **Name:** `AvatarRenderer`  
-**Location:** `src/components/shared/AvatarRenderer/`  
+**Location:** `src/components/shared/AvatarRenderer/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M2 · **Size:** L
 

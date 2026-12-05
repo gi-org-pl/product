@@ -9,7 +9,7 @@ As a quiz taker, I want orientations drawn with the same avatar the author desig
 # Component properties
 
 **Name:** `OrientationAvatarAdoption`  
-**Location:** `src/components/shared/OrientationAvatar/`  
+**Location:** `src/components/shared/OrientationAvatar/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M2 · **Size:** M
 

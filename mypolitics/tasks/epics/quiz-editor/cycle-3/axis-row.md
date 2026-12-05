@@ -9,7 +9,7 @@ As an author, I want each axis drawn as a real axis whose ends hold its orientat
 # Component properties
 
 **Name:** `AxisRow`  
-**Location:** `src/components/editor/AxisRow/`  
+**Location:** `src/components/editor/AxisRow/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** L
 

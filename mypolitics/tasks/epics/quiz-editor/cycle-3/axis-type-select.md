@@ -9,7 +9,7 @@ As an author, I want to switch an axis between regular and compass with one tap,
 # Component properties
 
 **Name:** `AxisTypeSelect`  
-**Location:** `src/components/editor/AxisTypeSelect/`  
+**Location:** `src/components/editor/AxisTypeSelect/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** S
 

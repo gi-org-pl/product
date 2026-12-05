@@ -9,7 +9,7 @@ As an author, I want every delete to tell me what will go and ask once, so that 
 # Component properties
 
 **Name:** `ConfirmDeleteModal`  
-**Location:** `src/components/editor/ConfirmDeleteModal/`  
+**Location:** `src/components/editor/ConfirmDeleteModal/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M1 · **Size:** S
 

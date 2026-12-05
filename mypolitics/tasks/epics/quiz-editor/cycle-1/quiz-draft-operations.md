@@ -7,7 +7,7 @@ As an author, I want every change I make to keep the quiz consistent, so that re
 # Component properties
 
 **Name:** `QuizDraftOperations`  
-**Location:** `src/domain/quiz-draft/operations/`  
+**Location:** `src/utils/quiz-draft/operations/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** M
 

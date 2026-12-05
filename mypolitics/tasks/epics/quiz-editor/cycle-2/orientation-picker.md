@@ -9,7 +9,7 @@ As an author on any device, I want to pick orientations from a searchable list, 
 # Component properties
 
 **Name:** `OrientationPicker`  
-**Location:** `src/components/shared/OrientationPicker/`  
+**Location:** `src/components/shared/OrientationPicker/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M1 · **Size:** M
 

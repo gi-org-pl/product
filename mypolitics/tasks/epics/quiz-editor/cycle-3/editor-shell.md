@@ -9,7 +9,7 @@ As an author, I want one frame around my work that shows its title, whether it i
 # Component properties
 
 **Name:** `EditorShell`  
-**Location:** `src/components/editor/EditorShell/`  
+**Location:** `src/components/editor/EditorShell/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** L
 

@@ -7,7 +7,7 @@ As a developer of the editor screens, I want one store interface with an in-memo
 # Component properties
 
 **Name:** `QuizDraftStore`  
-**Location:** `src/services/draft-store/`  
+**Location:** `src/types/draft-store.ts`, `src/services/draft-store/client/` (memory store), `src/utils/vitest/draft-store/` (contract tests) (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M0 · **Size:** S
 

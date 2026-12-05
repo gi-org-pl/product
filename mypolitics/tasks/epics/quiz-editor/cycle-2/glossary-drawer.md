@@ -9,7 +9,7 @@ As an author who meets a new word, I want to click it and read what it means, so
 # Component properties
 
 **Name:** `GlossaryDrawer`  
-**Location:** `src/components/shared/GlossaryDrawer/`  
+**Location:** `src/components/shared/GlossaryDrawer/` (the layout of AGENTS.md §2)  
 **Shared:** yes  
 **Milestone:** M1 · **Size:** M
 

@@ -9,7 +9,7 @@ As an author, I want the whole result tab in one place - canvas, settings, addin
 # Component properties
 
 **Name:** `EditorResultsTab`  
-**Location:** `src/components/editor/EditorResultsTab/`  
+**Location:** `src/components/editor/EditorResultsTab/` (the layout of AGENTS.md §2)  
 **Shared:** no  
 **Milestone:** M3 · **Size:** M
 
