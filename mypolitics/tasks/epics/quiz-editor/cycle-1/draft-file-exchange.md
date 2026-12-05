@@ -14,7 +14,7 @@ As a tester, I want to export a draft to a file and import it elsewhere, so that
 # What to build
 
 - `exportDraft(draft)`: export the document it is given (the in-memory version, so a recovery export keeps unsaved edits) as `.json` named after its title, with `schemaVersion` and assets embedded as data URIs.
-- `importFile(text, options?)`: parse, migrate, validate; without options store as a new draft (`source: file`); with `{ replace: { id, expectedRevision } }` replace that draft keeping its id, revision +1, conflict on a stale revision.
+- `importFile(text, options?)`: parse, migrate, validate; without options store as a new draft (`source: file`) with new asset ids and its own copies of the blobs; with `{ replace: { id, expectedRevision } }` replace that draft keeping its id, revision +1, conflict on a stale revision.
 - Clear refusal reasons for non-JSON, non-draft and newer-version files.
 
 # Behaviour

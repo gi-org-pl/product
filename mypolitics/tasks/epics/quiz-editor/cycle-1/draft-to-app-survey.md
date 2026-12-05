@@ -14,6 +14,7 @@ As an author, I want my draft to run in the real questionnaire and result screen
 # What to build
 
 - Map a draft in one language to the app's survey, orientation, axis and result-module types, as the spec's 'To the app' table says.
+- Map the quiz keys `averageFinishTime`, `algorithm` and `official` to the survey fields (defaults for a new quiz).
 - Fall back to the default language for missing copies; map custom answers to the answer model's custom kind.
 - Carry an explicit `step` on mapped scale answers: extend the app's possible-answer type with an optional step and make the answer-kind reader prefer it over the label text (answer model spec, 'From text to kind').
 

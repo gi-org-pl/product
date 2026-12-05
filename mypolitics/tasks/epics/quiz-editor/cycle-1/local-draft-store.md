@@ -26,6 +26,7 @@ The [spec](https://github.com/gieniek-ai/product/blob/798ced3ab7d13e598b64305b0c
 - [ ] A draft survives a reload.
 - [ ] Two tabs: the second save gets a conflict.
 - [ ] Removing a draft removes its assets.
+- [ ] The same file imported twice as new drafts, then one deleted: the other keeps its banner and logo.
 
 # Out of scope
 
@@ -39,6 +40,7 @@ describe("LocalDraftStore", () => {
   it("A draft survives a reload");
   it("Two tabs: the second save gets a conflict");
   it("Removing a draft removes its assets");
+  it("The same file imported twice as new drafts, then one deleted: the other keeps its banner and logo");
 });
 ```
 

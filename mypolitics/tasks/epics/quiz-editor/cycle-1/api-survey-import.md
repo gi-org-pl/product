@@ -17,6 +17,7 @@ As a member of the team, I want to pull a live myPolitics quiz into a local draf
 - Unpack packed texts with the universal orientation reading into keys (`name.m`, `name.f`, `slogan`, `website`, `hidden`, `official`, `image*`, `fullDescription`); unpack the axis category and lead flag.
 - Map types and answer steps as the spec's 'Importing a public quiz' table says; keep answer weights and category weights exactly as the API sends them (the identity quiz uses 6 and 1.25) - nothing is rounded or clamped.
 - Result modules from the API's result sections, else from the app's own lists of the two live quizzes.
+- Quiz metadata kept as quiz keys: `averageFinishTime`, `algorithm`, `official`.
 - Available in development builds only.
 
 # Behaviour
