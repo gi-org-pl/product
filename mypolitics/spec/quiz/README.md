@@ -7,24 +7,32 @@
 |---|---|
 | [Answer model](./answer-model.md) | The six kinds of answer, one tap, and skipping |
 | [Archetype](./archetype.md) | The named archetype, its match, its description and the ranking |
+| [Avatar generator](./avatar-generator.md) | The orientation avatar: its keys, its drawing and its form section |
 | [Axis closeness](./axis-closeness.md) | The checkpoint card that says where the taker stands on one axis |
+| [Base configuration](./base-configuration.md) | Editor Podstawy: description, axes, images, languages |
 | [Checkpoints](./checkpoints.md) | The frame every checkpoint card sits in, and its two buttons |
 | [Demographics](./demographics.md) | The four demographic fields, their lists and when they are sent |
 | [Double axis chart](./double-axis-chart.md) | Two opposing orientations on one bar |
 | [Double axis puzzle](./double-axis-puzzle.md) | The checkpoint card that asks which of three archetypes is closest |
+| [Editor shell](./editor-shell.md) | The frame of the editor: header, what is left to do, glossary, start, try, send |
 | [Engaging loader](./engaging-loader.md) | The results calculation phase: the hand-in, the wait and its lines |
 | [Event model](./event-model.md) | The running state, and the engine that picks a checkpoint card |
 | [Halfway through](./halfway-through.md) | The checkpoint card at the midpoint, with the time left |
 | [Header](./header.md) | The top of the result: one orientation, its confidence and the tabs |
 | [Horizontal bar chart](./horizontal-bar-chart.md) | A ranked list of orientations, flat or grouped |
+| [JSON schema](./json-schema.md) | The quiz draft document, its kinds, keys and migrations, and the back-end requirements |
+| [Local drafts](./local-drafts.md) | The draft store, its browser adapter, files, the API importer and the mapping to the app |
 | [Module wrapper](./module-wrapper.md) | The frame every result module sits in |
 | [Multi axis chart](./multi-axis-chart.md) | Groups of axes, collapsed to their winners |
 | [New trait](./new-trait.md) | The checkpoint card that announces a trait earned for good |
 | [Nolan chart](./nolan-chart.md) | Two axes crossed into a map |
 | [Nolan chart path](./nolan-chart-path.md) | The checkpoint card that draws the route across the compass |
+| [Orientations](./orientations.md) | The orientation pill, slot, picker, pool and form in the editor |
 | [Phases model](./phases-model.md) | The questionnaire screen: seven phases, their buttons, back and reset |
 | [Progress and pacing](./progress-and-pacing.md) | The progress bar: what counts, what it shows, where it is drawn |
+| [Questions and matching](./questions-and-matching.md) | Editor Pytania: questions, answers, the scale, weights, matching, categories |
 | [Random copy](./checkpoints-random-copy.md) | The pools of lines the checkpoint cards draw their wording from |
+| [Result modules editor](./result-modules-editor.md) | Editor Wyniki: composing the result screen from modules |
 | [Results saving and marketing](./results-saving-and-marketing.md) | The e-mail card, and the endpoint that sends the results link |
 | [Session and data](./session-and-data.md) | Where a quiz is read from, what a session holds and what is handed in |
 | [Single axis chart](./single-axis-chart.md) | One orientation, one bar |
@@ -74,3 +82,17 @@ Four rules are written once and used by more than one module. Each lives in the 
 - **Match bands** - no match, partial match, match. In the [header](./header.md).
 - **Ranked row** - a name, a badge and a one-sided bar. In the [horizontal bar chart](./horizontal-bar-chart.md).
 - **Axis row** - a heading naming an axis and its lead, over a double-sided bar. In the [multi axis chart](./multi-axis-chart.md).
+
+## Quiz editor build order
+The editor is built front-end first, on its own document and a local store; the API comes last.
+
+| Step | Spec | Needs first |
+|---|---|---|
+| E0 | [JSON schema](./json-schema.md) | Nothing |
+| E0 | [Local drafts](./local-drafts.md) | JSON schema; session and data, for the mapping to the app |
+| E1 | [Orientations](./orientations.md) | JSON schema |
+| E1 | [Avatar generator](./avatar-generator.md) | JSON schema |
+| E2 | [Editor shell](./editor-shell.md) | Local drafts |
+| E2 | [Base configuration](./base-configuration.md) | Orientations |
+| E2 | [Questions and matching](./questions-and-matching.md) | Orientations |
+| E2 | [Result modules editor](./result-modules-editor.md) | Orientations, base configuration (the axis row) |

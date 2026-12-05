@@ -33,6 +33,6 @@ That leaves accounts as a creator and administration feature that a taker may ne
 ## Risk
 - **Every feature will ask to cross the line** - result history, cross-device resume, personalised recommendations and creator analytics are all reasonable requests that end with views attached to an identity.
 - **Two half-features** - an account that does very little for takers may look broken to people who expect a normal profile.
-- **Password and recovery obligations** - the moment accounts exist we own credentials, resets and the support that comes with them, on a volunteer team.
+- **Password and recovery obligations** - the moment accounts exist we own credentials, resets and the support that comes with them, on a volunteer team. Taken on with e-mail and password sign-in, see [sign-in](./sign-in.md).
 - **Creator identity is exposure** - a public quiz has an author, and in political content an author is a person who can be targeted.
 - **An admin account is the highest-value target we have** - moderation, boost and exports sit behind it.

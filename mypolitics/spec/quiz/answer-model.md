@@ -48,7 +48,7 @@ A possible answer also carries a weight and the orientations it supports. The an
 Green is agreement, red is against, filled is the strong version. A custom answer takes no side and has no colour.
 
 ### From text to kind
-The API has no field for the step of the scale. In a question of type `AGREE_OR_DISAGREE` the step is read from the text of each possible answer, compared with the space around it removed and without regard to letter case.
+The API has no field for the step of the scale. A possible answer that carries an explicit step - one mapped from an editor draft, see [local drafts](./local-drafts.md) - uses it, and its text is not read. Otherwise, in a question of type `AGREE_OR_DISAGREE` the step is read from the text of each possible answer, compared with the space around it removed and without regard to letter case.
 
 | Text | Kind |
 |---|---|
