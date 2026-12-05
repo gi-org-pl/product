@@ -71,8 +71,8 @@ The screens use only this interface. A memory adapter implements it for tests an
 | API orientation type | `PARTY` -> `organisation` (a candidate stays `organisation` on import; the author may change it), `IDEOLOGY` -> `idea`, `IDENTITY` -> `identity`, `COMPASS` -> `pole`, anything else -> `other` |
 | Answer type `AGREE_OR_DISAGREE` | Each answer's step read from its text as the answer model does; an unknown text becomes a custom answer |
 | Answer type `ONE_OF_MANY` | Every answer custom |
-| Answer weight and orientations | One effect per orientation, each with the answer's weight rounded into 1-4 (a weight outside is clamped and listed) |
-| Category weight | Nearest of 1/4, 2/3, 1, 2; an exact other value is listed |
+| Answer weight and orientations | The answer's `weight` key and one effect per orientation, all with the API weight **exactly** (the live identity quiz uses 6). Nothing is rounded or clamped, so the production-result parity check holds |
+| Category weight | `importance` with the API value exactly (the identity quiz uses 1.25); shown as it is until the author picks a preset |
 | Result modules | From the API's result sections when it sends them, otherwise from the app's own lists of the two live quizzes |
 | The API is unreachable | Import fails with the reason; nothing stored |
 
@@ -82,6 +82,7 @@ The screens use only this interface. A memory adapter implements it for tests an
 | A draft is mapped for one language | The app's survey types exactly as the API reading produces them for an imported live quiz |
 | A copy is missing in that language | The default language's text |
 | A custom answer | A custom answer of the answer model |
+| A scale answer | The mapped possible answer carries its `step` explicitly. The answer model uses an explicit step when present and reads the text only when there is none, so edited, translated or new labels ("Zdecydowanie się zgadzam") are still scale answers |
 | Effects with different weights within one answer | Mapped per orientation (the scoring reads weight per answer today; the mapping uses the first effect's weight and validation flags the difference) |
 
 ## Rules and constraints

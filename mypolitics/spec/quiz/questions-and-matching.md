@@ -17,7 +17,7 @@ The Pytania tab on a computer and a phone, and the Kategorie panel. Not covered:
 |---|---|---|
 | Questions | Question entities with answers | Ordered by position |
 | Answer `step` | One of four steps, or absent | Absent = custom answer |
-| Answer effects | `{ orientationId, weight }` | One weight per answer in this version |
+| Answer `weight` and effects | The answer's weight, and `{ orientationId, weight }` per orientation | One weight per answer in this version; it survives with no orientation matched |
 | Categories | Category entities | `importance`, `hidden` |
 
 ## Behaviour
@@ -47,7 +47,8 @@ The Pytania tab on a computer and a phone, and the Kategorie panel. Not covered:
 | Step icon clicked | A row of five choices: the four steps and "~" (custom answer). Picking "~" removes the step |
 | "Dodaj skalę zgadzam się / nie zgadzam" | Adds the four steps with their default texts and weights (2, 1, 1, 2), skipping steps the question already has |
 | "Dodaj odpowiedź" | A new custom answer at the bottom |
-| Waga | A menu floating over the list, ×1 ×2 ×3 ×4, aligned under the pill; no layout shift |
+| Waga | A menu floating over the list, ×1 ×2 ×3 ×4, aligned under the pill; no layout shift. Sets the answer's `weight`, also on an unmatched answer |
+| An imported weight outside the presets (e.g. ×6) | The pill shows it as it is; picking a preset replaces it |
 | Two answers with the same step | Allowed; flagged as a warning on the second |
 | Question type | Not chosen: a question whose answers all have a step is a scale question, otherwise a question with custom answers. There is no multiple-choice switch |
 

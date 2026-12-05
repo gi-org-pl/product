@@ -127,7 +127,7 @@ One answer on the agreement scale, feeding one orientation with weight 2:
   "id": "a1d2c3b4-0e5f-4a6b-8c7d-9e0f1a2b3c4d",
   "position": 0,
   "effects": [{ "orientationId": "5f0c2a8e-1d7b-4c3e-9a51-0b6f4e2d9c11", "weight": 2 }],
-  "config": [{ "key": "step", "value": "agree_strongly" }],
+  "config": [{ "key": "step", "value": "agree_strongly" }, { "key": "weight", "value": 2 }],
   "copies": [{ "key": "text", "lang": "pl", "value": "Zdecydowanie się zgadzam" }]
 }
 ```

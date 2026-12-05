@@ -35,7 +35,7 @@ Not covered here:
 | | `linkedOrientationIds[]` | Orientations tied to this one | Ids of the same draft |
 | Category | `id`, `position` | | |
 | Question | `id`, `kind`, `position`, `categoryId` | | `kind` from the question kind table; `categoryId` null or a category of the draft |
-| Answer | `id`, `position`, `effects[]` | `{ orientationId, weight }` per orientation the answer feeds | Weight integer 1-4; one effect per orientation at most |
+| Answer | `id`, `position`, `effects[]` | `{ orientationId, weight }` per orientation the answer feeds | Weight a positive number; one effect per orientation at most. The editor offers 1-4; imported weights are kept exactly |
 | Axis | `id`, `kind`, `position`, `categoryId` | | `kind` from the axis kind table |
 | | `sides.start[]`, `sides.end[]` | Orientations at each end | Counts follow the kind (below) |
 | Result module | `id`, `type`, `position`, `column`, `orientationIds[]`, `axisIds[]` | As the results configuration record | |
@@ -70,10 +70,11 @@ Positions are integers from 0, unique within their list (answers within their qu
 | | `image`, `image.m`, `image.f` | config | https URL (imported official quizzes only) | None |
 | | `hidden`, `official` | config | Boolean (kept, not edited in v1) | false |
 | Category | `name` | copies | Text | - |
-| | `importance` | config | `1/4`, `2/3`, `1`, `2` | `1` |
+| | `importance` | config | A positive number. The editor offers 0.25, 2/3, 1 and 2; any other value (from an import) is kept exactly and shown as it is | `1` |
 | | `hidden` | config | Boolean | false |
 | Question | `text`, `explanation` | copies | Text | - / empty |
 | Answer | `text` | copies | Text | Step default |
+| | `weight` | config | A positive number: the answer's weight, kept also when it has no effect yet; a new effect starts with it | The step's default weight, 1 for a custom answer |
 | | `step` | config | An answer step; **absent means a custom answer** | Absent |
 | Axis | `name`, `description` | copies | Text | - / empty |
 | | `groupLead` | config | Boolean: "Ta oś nazywa grupę" | false |
@@ -101,7 +102,8 @@ Positions are integers from 0, unique within their list (answers within their qu
 | A category is removed | Its questions and axes get `categoryId` null; the questions stay |
 | A question is duplicated | New ids for it and its answers; effects copied |
 | An axis kind changes from compass to regular with more than one orientation on a side | The operation needs the orientation to keep per side; the screen asks |
-| One weight is set on an answer | Every effect of that answer takes it |
+| One weight is set on an answer | Its `weight` key and every effect of that answer take it |
+| An effect is added to an answer | It starts with the answer's `weight` |
 | An answer with effects is matched again to an orientation it already feeds | No duplicate effect |
 | Positions after a move or delete | Renumbered from 0 without gaps |
 
@@ -133,7 +135,7 @@ Positions are integers from 0, unique within their list (answers within their qu
 | Two entities with the same id | The document is refused as invalid |
 | A copy in a language outside `supported` | Kept, not shown; dropped when the language is removed |
 | A regular axis with two orientations on a side (from a file) | Loaded; flagged by validation until fixed |
-| A weight outside 1-4 | Clamped on load, flagged |
+| A weight of zero or below, or not a number | Refused on load, flagged; a positive weight outside the editor's presets is kept exactly |
 | Duplicated positions | Renumbered by array order on load |
 
 ## Failure modes
