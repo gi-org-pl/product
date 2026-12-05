@@ -20,6 +20,7 @@ How an avatar is stored as keys of an orientation, how the app draws it everywhe
 | `avatar.preset` | `m` or `f` | Starting point for parts |
 | `avatar.part.{face, skin, hair, facialHair, glasses, earrings, top, neck}` | Part ids of the part table | Only parts of the chosen style are read |
 | `avatar.color.{skin, hair, clothing}` | Ids of the swatch table | |
+| `avatar.emoji` | An emoji as text, at most 64 characters | The avatar of kind `1` (emoji) of the avatar string: that emoji on the orientation colour |
 | `color` | The orientation colour | The disc of the avatar |
 
 The part table, swatches and the 60 symbols with their Polish names and four categories (Polityka i państwo, Wartości, Społeczeństwo i praca, Natura, klimat, transport) are one module of the app, built from the avatar system's library.

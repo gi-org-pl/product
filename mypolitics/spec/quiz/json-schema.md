@@ -70,6 +70,7 @@ Positions are integers from 0, unique within their list (answers within their qu
 | | `avatar.style` | config | `01`, `04`, `05` | `05` |
 | | `avatar.symbol` | config | One of the 60 symbol ids | Suggested from the name |
 | | `avatar.part.{part}`, `avatar.color.{skin,hair,clothing}`, `avatar.preset` | config | Ids from the avatar part table | Preset defaults |
+| | `avatar.emoji` | config | An emoji as text, at most 64 characters | None |
 | | `image`, `image.m`, `image.f` | config | https URL (imported official quizzes only) | None |
 | | `hidden`, `official` | config | Boolean (kept, not edited in v1) | false |
 | Category | `name` | copies | Text | - |
