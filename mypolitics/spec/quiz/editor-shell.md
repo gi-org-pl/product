@@ -120,7 +120,7 @@ Every delete uses one confirm modal: what will be removed and where it is used, 
 | Not found | No draft with that id | A message and a link to Moje quizy |
 
 ## Rules and constraints
-- Routes: `/moje-quizy`, `/edytor/nowy`, `/edytor/{draftId}`, `/edytor/{draftId}/wyprobuj`. All behind the editor flag, all `noindex`.
+- Routes: `/editor` (the list of the author's quizzes), `/editor/new`, `/editor/{draftId}`, `/editor/{draftId}/try`. All behind the editor flag, all `noindex`. English paths, decided by the owner on 2026-12-05.
 - Leaving with an unsaved change asks first.
 
 ## Failure modes

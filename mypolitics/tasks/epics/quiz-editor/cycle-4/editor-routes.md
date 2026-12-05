@@ -15,7 +15,7 @@ As a tester, I want the editor at stable addresses on the development site, so t
 
 # What to build
 
-- Pages `/moje-quizy`, `/edytor/nowy`, `/edytor/{draftId}`, `/edytor/{draftId}/wyprobuj` behind the editor flag, `noindex`, a not-found state, and the header menu entry.
+- Pages `/editor` (the list of the author's quizzes), `/editor/new`, `/editor/{draftId}`, `/editor/{draftId}/try` behind the editor flag, `noindex`, a not-found state, and the header menu entry.
 
 # Behaviour
 
