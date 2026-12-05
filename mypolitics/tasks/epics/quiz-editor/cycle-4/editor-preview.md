@@ -1,4 +1,4 @@
-<img alt="EditorPreview" src="https://raw.githubusercontent.com/gieniek-ai/product/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/assets/editor-shell.png" />
+<img alt="EditorPreview" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-shell.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -19,7 +19,7 @@ As an author, I want to take my own quiz and see its real result screen, so that
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/editor-shell.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Every row of the spec's 'Wypróbuj' table.
 
@@ -52,9 +52,9 @@ describe("EditorPreview", () => {
 
 # Resources
 
-- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/editor-shell.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/editor-shell.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Spec: editor shell](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/editor-shell.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/editor-shell.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Wypróbuj](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-262963)
 - Frame: [Phone / Wypróbuj](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-264304)

@@ -21,12 +21,13 @@ As a developer of any part of the editor, I want one typed, validated definition
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] A document of the sample quiz validates; every row of the spec's Invalid and edge input table has a test.
 - [ ] Adding a new orientation kind in a test needs one table row and no other change.
 - [ ] Unknown keys are kept on parse and reported in development builds.
 - [ ] An answer without `step` is a custom answer; there is no neutral step value.
+- [ ] Weights (answer `weight`, effect weights, category `importance`) are any positive number; imported values are kept exactly.
 
 # Out of scope
 
@@ -42,6 +43,7 @@ describe("QuizDraftSchema", () => {
   it("Adding a new orientation kind in a test needs one table row and no other change");
   it("Unknown keys are kept on parse and reported in development builds");
   it("An answer without `step` is a custom answer; there is no neutral step value");
+  it("Weights (answer `weight`, effect weights, category `importance`) are any positive number; imported values are kept exactly");
 });
 ```
 
@@ -64,8 +66,8 @@ None
 
 # Resources
 
-- [Spec: json schema](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/json-schema.md)
+- [Spec: json schema](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

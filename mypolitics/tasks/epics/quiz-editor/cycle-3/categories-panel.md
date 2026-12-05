@@ -1,4 +1,4 @@
-<img alt="CategoriesPanel" src="https://raw.githubusercontent.com/gieniek-ai/product/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/assets/editor-questions-and-matching.png" />
+<img alt="CategoriesPanel" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-questions-and-matching.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -19,7 +19,7 @@ As an author, I want to manage categories - names, visibility and importance - i
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/questions-and-matching.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/questions-and-matching.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Every row of the spec's 'Kategorie' table.
 
@@ -58,9 +58,9 @@ describe("CategoriesPanel", () => {
 
 # Resources
 
-- [Spec: questions and matching](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/questions-and-matching.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/questions-and-matching.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Spec: questions and matching](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/questions-and-matching.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/questions-and-matching.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Kategorie](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-254662)
 - Frame: [Desktop / Kategorie - usuwanie](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-255137)

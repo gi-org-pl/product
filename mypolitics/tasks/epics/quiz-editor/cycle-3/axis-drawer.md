@@ -1,4 +1,4 @@
-<img alt="AxisDrawer" src="https://raw.githubusercontent.com/gieniek-ai/product/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/assets/editor-result-modules.png" />
+<img alt="AxisDrawer" src="https://raw.githubusercontent.com/gieniek-ai/product/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/assets/editor-result-modules.png" />
 
 > **Spec not yet reviewed by the owner; the owner pre-authorized proceeding (2026-12-05 04:03).** The spec and doc links point at the open docs pull request on the fork until it is merged.
 
@@ -19,7 +19,7 @@ As an author, I want to fix an axis from the result tab, so that I do not have t
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/result-modules-editor.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/result-modules-editor.md) is the source of truth for every case; the Figma frames below are the source of truth for sizes, spacing and type.
 
 - [ ] Changes apply to the axis everywhere.
 
@@ -52,9 +52,9 @@ describe("AxisDrawer", () => {
 
 # Resources
 
-- [Spec: result modules editor](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/result-modules-editor.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/result-modules-editor.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Spec: result modules editor](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/result-modules-editor.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/result-modules-editor.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - Frame: [Desktop / Wyniki - edycja osi](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-257579)
 - Frame: [Phone / Wyniki - edycja osi](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6627-260440)

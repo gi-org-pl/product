@@ -15,13 +15,13 @@ As a member of the team, I want to pull a live myPolitics quiz into a local draf
 
 - Read a public quiz once per supported language with the existing API client and merge into one draft keeping the API's ids (`source: api`).
 - Unpack packed texts with the universal orientation reading into keys (`name.m`, `name.f`, `slogan`, `website`, `hidden`, `official`, `image*`, `fullDescription`); unpack the axis category and lead flag.
-- Map types, answer steps, weights and category weights as the spec's 'Importing a public quiz' table says; list anything clamped or rounded.
+- Map types and answer steps as the spec's 'Importing a public quiz' table says; keep answer weights and category weights exactly as the API sends them (the identity quiz uses 6 and 1.25) - nothing is rounded or clamped.
 - Result modules from the API's result sections, else from the app's own lists of the two live quizzes.
 - Available in development builds only.
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Both live quizzes import, validate and round-trip through export and import unchanged.
 - [ ] Every row of the spec's import table has a test on fixtures.
@@ -59,9 +59,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/local-drafts.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/local-drafts.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/local-drafts.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/local-drafts.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

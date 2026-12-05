@@ -15,10 +15,11 @@ As an author, I want my draft to run in the real questionnaire and result screen
 
 - Map a draft in one language to the app's survey, orientation, axis and result-module types, as the spec's 'To the app' table says.
 - Fall back to the default language for missing copies; map custom answers to the answer model's custom kind.
+- Carry an explicit `step` on mapped scale answers: extend the app's possible-answer type with an optional step and make the answer-kind reader prefer it over the label text (answer model spec, 'From text to kind').
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/local-drafts.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] For an imported live quiz the mapped types equal what the API reading produces today.
 - [ ] A fixed answer set scored on the mapped draft equals a known production result for that quiz.
@@ -56,9 +57,9 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/local-drafts.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/local-drafts.md)
-- [JSON schema spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
+- [Spec: local drafts](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/local-drafts.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/local-drafts.md)
+- [JSON schema spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)

@@ -15,12 +15,12 @@ As an author, I want every change I make to keep the quiz consistent, so that re
 
 - Pure operations for every entity: add, update a key or copy, remove, move (renumber positions), duplicate a question, move a question to a category.
 - Axis: set a side (respecting the kind's limit), change kind (with the orientation to keep per side), set `groupLead` and category.
-- Answer: add or remove an effect, set one weight on all effects, set or clear `step`, add the four-step scale.
+- Answer: add or remove an effect (a new effect starts with the answer's `weight`), set one weight on the answer's `weight` key and all its effects, set or clear `step`, add the four-step scale.
 - Reference clean-up on removing an orientation, axis or category, exactly as the spec's Writing table says.
 
 # Behaviour
 
-The [spec](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
+The [spec](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md) is the source of truth for every case; this task has no visual part.
 
 - [ ] Every row of the spec's Writing table has a test.
 - [ ] A property-based test applies random operation sequences and the document stays valid.
@@ -59,8 +59,8 @@ None: not a visual component.
 
 # Resources
 
-- [Spec: json schema](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/spec/quiz/json-schema.md)
-- [Doc](https://github.com/gieniek-ai/product/blob/a5f53bd7efe0b2fbc970e2610435ecbf0f1eea77/mypolitics/docs/modules/quiz/editor/json-schema.md)
+- [Spec: json schema](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/spec/quiz/json-schema.md)
+- [Doc](https://github.com/gieniek-ai/product/blob/64c09e7c03c5b53026d68e55caacc5741a7e2c25/mypolitics/docs/modules/quiz/editor/json-schema.md)
 - [Figma page: edytor quizów - V8](https://www.figma.com/design/DIInW4qrIxsgXmKbSHukNm/mypolitics-app?node-id=6614-2647)
 - [Front-end standards](https://github.com/Generacja-Innowacja/gi-tech-standards/tree/main/docs/frontend)
 - [Storybook docs](https://storybook.js.org/docs/writing-stories)
