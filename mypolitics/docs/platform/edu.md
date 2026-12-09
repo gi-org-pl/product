@@ -107,8 +107,12 @@ Decided by the owner on 2026-12-09:
 - **Marking** - the full set at the bottom of every `/edu` page, linking to gi.org.pl/dotacje; the official files downloaded from niw.gov.pl.
 - **External quizzes** - a separate group next to the programme's quizzes.
 
-Still open, not blocking the specification:
+Decided with the approved design (2026-12-09):
 
-1. **Addresses** - the working `/edu/poradnik` and `/edu/demokracja-mlodych-2027`.
-2. **The survey team** - named on the survey page or described by role.
-3. **A way in from the rest of the app** - an "Edukacja" entry in the header navigation, or links from elsewhere only.
+- **Addresses** - `/edu`, `/edu/poradnik`, `/edu/demokracja-mlodych-2027`.
+- **The survey team** - described by role, without names.
+- **Way in** - a "myPolitics | Edu" lockup in the header of the `/edu` pages and an "Edukacja" link in the footer; no navigation pill.
+- **The "Edu" wordmark** - set from the app's Poppins Bold until the designer delivers one.
+- **Designer assets** - the guide's layout, the poster, the infographics and the short materials stay labelled placeholders until delivered.
+
+The technical specification: [myPolitics Edu spec](../../spec/platform/edu.md).
